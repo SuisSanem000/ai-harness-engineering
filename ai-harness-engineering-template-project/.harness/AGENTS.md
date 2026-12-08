@@ -40,7 +40,7 @@ When the user says *"Read `.harness/AGENTS.md` and start this project"*:
 | Response logs | [`work/docs/logs/`](../work/docs/logs/) | Full saved responses (`YYYYMMDD/NNN-short-slug.md`) |
 | Project outputs | [`work/`](../work/) | All deliverables (code, research, writing, designs) |
 | User inputs *(read-only)* | [`resources/`](../resources/) | Read-only inbox for user links, docs, and references |
-| Skills & specs *(locked)* | [`skills/`](skills/), [`specs/`](specs/) | Canonical workflows ([`resource-ingestion`](skills/resource-ingestion/SKILL.md), [`spec-and-cold-review`](skills/spec-and-cold-review/SKILL.md)) |
+| Skills & specs *(locked)* | [`skills/`](skills/), [`specs/`](specs/) | Canonical workflows ([`resource-ingestion`](skills/resource-ingestion/SKILL.md), [`spec-and-cold-review`](skills/spec-and-cold-review/SKILL.md)) and [`000-template-spec.md`](specs/000-template-spec.md) |
 | Root entry point *(locked)* | [`README.md`](../README.md) | Only `.md` file allowed in project root |
 
 ---
@@ -48,7 +48,9 @@ When the user says *"Read `.harness/AGENTS.md` and start this project"*:
 ## Operating Loop
 
 1. Read [`core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`work/docs/STATE.md`](../work/docs/STATE.md), and [`work/docs/rules.md`](../work/docs/rules.md).
-2. Update [`work/docs/PLAN.md`](../work/docs/PLAN.md) (or draft a spec in [`work/docs/`](../work/docs/) using [`spec-and-cold-review`](skills/spec-and-cold-review/SKILL.md)) and wait for approval.
+2. **Plan or Spec before acting:**
+   - Use [`work/docs/PLAN.md`](../work/docs/PLAN.md) for the overall milestone plan.
+   - For **complex or multi-part deliverables**, copy [`000-template-spec.md`](specs/000-template-spec.md) into [`work/docs/`](../work/docs/) as `NNN-<slug>-spec.md` and run a cold review via [`spec-and-cold-review`](skills/spec-and-cold-review/SKILL.md) before executing.
 3. Build outputs inside [`work/`](../work/), verify all links and acceptance criteria, and run [`check-harness.sh`](scripts/check-harness.sh).
 4. Update [`work/docs/STATE.md`](../work/docs/STATE.md), save full response to [`work/docs/logs/`](../work/docs/logs/), and reply in chat with the `file://` link when logging applies.
 

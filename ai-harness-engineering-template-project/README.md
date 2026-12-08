@@ -52,7 +52,7 @@ ai-harness-engineering-template-project/
 │   ├── skills/
 │   │   ├── resource-ingestion/SKILL.md        # Canonical workflow to ingest resources/
 │   │   └── spec-and-cold-review/SKILL.md      # Spec & cold-review workflow
-│   ├── specs/000-template-spec.md             # Reusable spec template
+│   ├── specs/000-template-spec.md             # Locked spec template (copy into work/docs/ for complex work)
 │   └── scripts/check-harness.sh               # 8 deterministic structure & hygiene checks
 ├── resources/                                 # Read-only inbox for user links, docs, & notes
 │   └── inbox.md
@@ -84,4 +84,4 @@ Verify harness hygiene anytime with `bash .harness/scripts/check-harness.sh`.
 | :--- | :--- |
 | **Harness** | The locked root folders, rules, skills, and checks around an AI model that keep work reliable. |
 | **Git Mode** | Setting in [`work/docs/STATE.md`](work/docs/STATE.md) controlling whether commits stay local (`local-only`) or push to a remote. |
-| **Spec** | A short plan describing what will be built and how it will be checked before starting large work. |
+| **Spec** | Detailed plan copied from [`000-template-spec.md`](.harness/specs/000-template-spec.md) into [`work/docs/`](work/docs/) for complex or multi-part work, cold-reviewed via [`spec-and-cold-review`](.harness/skills/spec-and-cold-review/SKILL.md) before execution. |
