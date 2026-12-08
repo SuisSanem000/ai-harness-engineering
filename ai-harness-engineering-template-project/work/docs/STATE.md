@@ -14,16 +14,16 @@ Living status, version-control mode, and changelog for this project. All work an
 
 ## Current Status
 
-- **Status:** `Learning Phase (work/docs/learn-about-ai-harness-engineering/)`
+- **Status:** `Template Ready`
 - **Git Mode:** `local-only` *(options: `local-only` | `private-remote` | `public-deliverable`)*
-- **Last Updated:** `2026-12-08`
+- **Last Updated:** `YYYY-MM-DD`
 
 ---
 
 ## Checklist
 
 - [ ] Add project notes, links, or specs into [`resources/`](../../resources/)
-- [ ] Run [`resource-ingestion`](../../.harness/skills/resource-ingestion/SKILL.md) to populate [`work/docs/rules.md`](rules.md) and [`work/docs/PLAN.md`](PLAN.md)
+- [ ] Tell your AI agent: `Read .harness/AGENTS.md and start this project.`
 - [ ] Keep all project deliverables and docs inside [`work/`](../) (leaving root harness files untouched)
 - [ ] Run [`check-harness.sh`](../../.harness/scripts/check-harness.sh) after structure or rule changes
 
@@ -32,7 +32,7 @@ Living status, version-control mode, and changelog for this project. All work an
 ## Blockers & Next Step
 
 - **Blockers:** None
-- **Next Step:** Drop initial project files in [`resources/`](../../resources/) and tell your AI agent: `Read .harness/AGENTS.md and start this project.`
+- **Next Step:** Copy this template folder to your new project location, optionally add files to [`resources/`](../../resources/), and tell your AI agent: `Read .harness/AGENTS.md and start this project.`
 
 ---
 
@@ -40,10 +40,7 @@ Living status, version-control mode, and changelog for this project. All work an
 
 | Date | Resource(s) / Milestone | Files Updated | Summary |
 | :--- | :--- | :--- | :--- |
-| 2026-12-08 | Universal rules injected | [`core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md), [`STATE.md`](STATE.md), [`PLAN.md`](PLAN.md), [`rules.md`](rules.md) | Consolidated universal rules and single-source state tracking into template. |
-| 2026-12-08 | Git & kebab-case rules | [`core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md), [`.gitignore`](../../.gitignore), [`check-harness.sh`](../../.harness/scripts/check-harness.sh) | Reinforced atomic short-message commits, proper `.gitignore`, and `kebab-case` for all folders/files. |
-| 2026-12-08 | Documented specs usage | [`AGENTS.md`](../../.harness/AGENTS.md), [`README.md`](../../README.md), [`PLAN.md`](PLAN.md) | Clarified when to use `PLAN.md` vs. copying `000-template-spec.md` into `work/docs/`. |
-| 2026-12-08 | Learning guide added | [`ai-harness-engineering-guide.md`](learn-about-ai-harness-engineering/ai-harness-engineering-guide.md) | Explained `_agent/`, `.gemini/`, `.harness/`, MCP, and Antigravity vs. VS Code standards. |
+| _YYYY-MM-DD_ | _None yet_ | — | Clean starter template ready for a new project. |
 
 ---
 
