@@ -14,7 +14,7 @@ Living status, version-control mode, and changelog for this project. All work an
 
 ## Current Status
 
-- **Status:** `Template Ready`
+- **Status:** `Learning Phase (work/docs/learn-about-ai-harness-engineering/)`
 - **Git Mode:** `local-only` *(options: `local-only` | `private-remote` | `public-deliverable`)*
 - **Last Updated:** `2026-12-08`
 
@@ -42,7 +42,8 @@ Living status, version-control mode, and changelog for this project. All work an
 | :--- | :--- | :--- | :--- |
 | 2026-12-08 | Universal rules injected | [`core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md), [`STATE.md`](STATE.md), [`PLAN.md`](PLAN.md), [`rules.md`](rules.md) | Consolidated universal rules and single-source state tracking into template. |
 | 2026-12-08 | Git & kebab-case rules | [`core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md), [`.gitignore`](../../.gitignore), [`check-harness.sh`](../../.harness/scripts/check-harness.sh) | Reinforced atomic short-message commits, proper `.gitignore`, and `kebab-case` for all folders/files. |
-| 2026-12-08 | Locked root harness & `work/` split | [`work/`](../), [`work/docs/`](.), [`core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md), [`AGENTS.md`](../../.harness/AGENTS.md) | Isolated all project work and work docs inside `work/` and locked root harness files unless explicitly requested. |
+| 2026-12-08 | Documented specs usage | [`AGENTS.md`](../../.harness/AGENTS.md), [`README.md`](../../README.md), [`PLAN.md`](PLAN.md) | Clarified when to use `PLAN.md` vs. copying `000-template-spec.md` into `work/docs/`. |
+| 2026-12-08 | Learning guide added | [`ai-harness-engineering-guide.md`](learn-about-ai-harness-engineering/ai-harness-engineering-guide.md) | Explained `_agent/`, `.gemini/`, `.harness/`, MCP, and Antigravity vs. VS Code standards. |
 
 ---
 
