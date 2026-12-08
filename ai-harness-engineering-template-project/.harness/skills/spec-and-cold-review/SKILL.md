@@ -17,7 +17,7 @@ Use this skill before producing large or complex deliverables in [`work/`](../..
 
 ## Roles
 
-- **Elephant (Context-Rich Drafter):** Uses the active conversation to write a clear spec inside [`work/docs/`](../../../work/docs/) from [`000-template.spec.md`](../../specs/000-template.spec.md). Creates zero final deliverables while drafting.
+- **Elephant (Context-Rich Drafter):** Uses the active conversation to write a clear spec inside [`work/docs/`](../../../work/docs/) from [`000-template-spec.md`](../../specs/000-template-spec.md). Creates zero final deliverables while drafting.
 - **Goldfish (Stateless Reviewer):** A fresh session given **zero chat history**—only the spec file and [`work/docs/rules.md`](../../../work/docs/rules.md)—to review cold.
 - **Human (Decision Maker):** Approves trade-offs before execution begins.
 
@@ -25,7 +25,7 @@ Use this skill before producing large or complex deliverables in [`work/`](../..
 
 ## Procedure
 
-1. **Draft (Elephant):** Create `work/docs/<NNN>-<slug>.spec.md` covering Goal, Non-Goals, Deliverables, Acceptance Criteria, and Constraints.
+1. **Draft (Elephant):** Create `work/docs/<NNN>-<slug>-spec.md` covering Goal, Non-Goals, Deliverables, Acceptance Criteria, and Constraints.
 2. **Cold Review (Goldfish):** Have a fresh context read only the spec and list every unclear requirement, hidden assumption, missing edge case, or conflict with [`work/docs/rules.md`](../../../work/docs/rules.md).
 3. **Resolve & Approve:** Update the spec to answer every Goldfish finding and complete the checklist.
 4. **Execute:** Build the deliverables inside [`work/`](../../../work/) strictly following the approved spec.

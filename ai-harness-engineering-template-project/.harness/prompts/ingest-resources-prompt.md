@@ -31,6 +31,6 @@ Read all files inside [`resources/`](../../resources/) (skipping boilerplate in 
 | :--- | :--- |
 | Project-specific rules, domain facts, tools | [`work/docs/rules.md`](../../work/docs/rules.md) |
 | Concrete project goals, milestones, or plans | [`work/docs/PLAN.md`](../../work/docs/PLAN.md) |
-| Detailed deliverable specs | [`work/docs/`](../../work/docs/) (using [`000-template.spec.md`](../specs/000-template.spec.md)) |
+| Detailed deliverable specs | [`work/docs/`](../../work/docs/) (using [`000-template-spec.md`](../specs/000-template-spec.md)) |
 | Project status & ingestion log | [`work/docs/STATE.md`](../../work/docs/STATE.md) |
 | Universal harness changes *(only if explicitly requested)* | [`_agent/rules/core-ai-agent-rules.md`](../../_agent/rules/core-ai-agent-rules.md) or [`.harness/skills/`](../skills/) |

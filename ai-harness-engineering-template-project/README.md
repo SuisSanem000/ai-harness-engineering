@@ -2,7 +2,7 @@
 
 > **Harness Engineering in one line:** `Agent = Model + Harness`. Copy this template to bootstrap **any** project—software, writing, research, design, operations, or learning. The root harness is **rock-solid and locked**; all project work and work docs stay cleanly inside [`work/`](work/).
 
-**Next Step:** Drop your initial notes or files into [`resources/`](resources/) and run [`ingest-resources.prompt.md`](.harness/prompts/ingest-resources.prompt.md).
+**Next Step:** Drop your initial notes or files into [`resources/`](resources/) and run [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md).
 
 ## Table of Contents
 
@@ -17,11 +17,11 @@
 ## How to Update This Project from Your Resources
 
 1. **Drop your resources** (links, docs, notes, style guides, or references) into [`resources/`](resources/) (read-only for agents—see [`inbox.md`](resources/inbox.md)).
-2. **Use the resource-ingestion prompt:** [`ingest-resources.prompt.md`](.harness/prompts/ingest-resources.prompt.md)
+2. **Use the resource-ingestion prompt:** [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md)
 3. **Tell your AI agent** (copy-paste):
 
 ```text
-I put new resources in resources/. Read .harness/prompts/ingest-resources.prompt.md and follow it to update the project rules, plans, and work docs.
+I put new resources in resources/. Read .harness/prompts/ingest-resources-prompt.md and follow it to update the project rules, plans, and work docs.
 ```
 
 The agent will distill your resources into [`work/docs/rules.md`](work/docs/rules.md) and [`work/docs/PLAN.md`](work/docs/PLAN.md), log the update in [`work/docs/STATE.md`](work/docs/STATE.md), and leave root harness files untouched.
@@ -39,7 +39,7 @@ ai-harness-engineering-template-project/
 │   └── rules/core-ai-agent-rules.md
 ├── .harness/                                  # Locked: agent map, prompts, skills, & checks
 │   ├── AGENTS.md
-│   ├── prompts/ingest-resources.prompt.md
+│   ├── prompts/ingest-resources-prompt.md
 │   ├── skills/
 │   ├── specs/
 │   └── scripts/check-harness.sh
@@ -68,7 +68,7 @@ ai-harness-engineering-template-project/
 ## Quick Start
 
 1. **Copy this folder** when starting any new project.
-2. **Add initial context** to [`resources/`](resources/) and run [`ingest-resources.prompt.md`](.harness/prompts/ingest-resources.prompt.md).
+2. **Add initial context** to [`resources/`](resources/) and run [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md).
 3. **Check harness hygiene** anytime with:
 
 ```bash

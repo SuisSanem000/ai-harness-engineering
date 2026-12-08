@@ -23,7 +23,7 @@ Living status, version-control mode, and changelog for this project. All work an
 ## Checklist
 
 - [ ] Add project notes, links, or specs into [`resources/`](../../resources/)
-- [ ] Run [`ingest-resources.prompt.md`](../../.harness/prompts/ingest-resources.prompt.md) to populate [`work/docs/rules.md`](rules.md) and [`work/docs/PLAN.md`](PLAN.md)
+- [ ] Run [`ingest-resources-prompt.md`](../../.harness/prompts/ingest-resources-prompt.md) to populate [`work/docs/rules.md`](rules.md) and [`work/docs/PLAN.md`](PLAN.md)
 - [ ] Keep all project deliverables and docs inside [`work/`](../) (leaving root harness files untouched)
 - [ ] Run [`check-harness.sh`](../../.harness/scripts/check-harness.sh) after structure or rule changes
 
@@ -32,7 +32,7 @@ Living status, version-control mode, and changelog for this project. All work an
 ## Blockers & Next Step
 
 - **Blockers:** None
-- **Next Step:** Drop initial project files in [`resources/`](../../resources/) and run [`ingest-resources.prompt.md`](../../.harness/prompts/ingest-resources.prompt.md).
+- **Next Step:** Drop initial project files in [`resources/`](../../resources/) and run [`ingest-resources-prompt.md`](../../.harness/prompts/ingest-resources-prompt.md).
 
 ---
 

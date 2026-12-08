@@ -58,7 +58,7 @@ Always-on behavior rules for any project, regardless of topic.
 - **Root harness is locked (rock-solid):** **NEVER** edit, move, rename, or delete anything inside [`_agent/`](../), [`.harness/`](../../.harness/), [`.gemini/`](../../.gemini/), [`README.md`](../../README.md), or [`.gitignore`](../../.gitignore) unless the user explicitly asks for a harness change or an approved project spec explicitly requires it.
 - **All project work stays in `work/`:** Keep all project outputs, code, research, notes, and project docs ([`work/docs/`](../../work/docs/)) strictly inside [`work/`](../../work/).
 - **`resources/` is strictly read-only:** **NEVER** create, edit, move, rename, or delete anything inside [`resources/`](../../resources/). If a file from [`resources/`](../../resources/) is needed for work, copy it to [`work/`](../../work/) and leave [`resources/`](../../resources/) untouched.
-- **Naming (`kebab-case` / `lowercase-with-dashes`):** Always use `kebab-case` (`lowercase-with-dashes`) for **all** folders and files all the time.
+- **Naming (`kebab-case` / `lowercase-with-dashes`):** Always use strict `kebab-case` (`lowercase-with-dashes` with at most one `.ext`, e.g., `ingest-resources-prompt.md`, never multi-dot suffixes like `.prompt.md` or `.spec.md`) for **all** folders and files all the time.
   - Exceptions: standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`, `AGENTS.md`, `SKILL.md`) and names strictly required by external tools or the user.
 - **Simple, flat, single-source structure:**
   - Store each piece of information in **one** clear canonical place; remove duplicates when reorganizing.
@@ -95,3 +95,4 @@ Always-on behavior rules for any project, regardless of topic.
 | 2026-12-08 | Initial consolidated universal rules extracted from past projects (topic-agnostic, `trigger: always_on`), with relative workspace links wired for this template. |
 | 2026-12-08 | Reinforced: commit after each change with short clear message, maintain a proper `.gitignore`, and enforce `kebab-case` for all folders and files all the time. |
 | 2026-12-08 | Locked root harness (`_agent/`, `.harness/`, `.gemini/`, `README.md`, `.gitignore`) and moved all project work and docs (`STATE.md`, `PLAN.md`, `rules.md`, `logs/`) inside `work/`. |
+| 2026-12-08 | Clarified strict single-extension `kebab-case` for all folders and files (no multi-dot suffixes like `.prompt.md` or `.spec.md`). |

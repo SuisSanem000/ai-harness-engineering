@@ -15,7 +15,7 @@ Project-specific rules, domain facts, quality targets, and tools for [`work/`](.
 
 ## 1. Domain & Scope Rules
 
-- *Placeholder:* Add domain terms, target audience, scope limits, or stack choices here (or drop files in [`resources/`](../../resources/) and run [`ingest-resources.prompt.md`](../../.harness/prompts/ingest-resources.prompt.md)).
+- *Placeholder:* Add domain terms, target audience, scope limits, or stack choices here (or drop files in [`resources/`](../../resources/) and run [`ingest-resources-prompt.md`](../../.harness/prompts/ingest-resources-prompt.md)).
 
 ---
 

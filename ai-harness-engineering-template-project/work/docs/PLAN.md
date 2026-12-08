@@ -44,4 +44,4 @@ Active plan for major work inside [`work/`](../). Update this file and get user 
 
 ## Deep Specs
 
-For multi-part deliverables that need a cold review before execution, create a spec inside [`work/docs/`](.) or from [`000-template.spec.md`](../../.harness/specs/000-template.spec.md) following [`spec-and-cold-review`](../../.harness/skills/spec-and-cold-review/SKILL.md).
+For multi-part deliverables that need a cold review before execution, create a spec inside [`work/docs/`](.) or from [`000-template-spec.md`](../../.harness/specs/000-template-spec.md) following [`spec-and-cold-review`](../../.harness/skills/spec-and-cold-review/SKILL.md).

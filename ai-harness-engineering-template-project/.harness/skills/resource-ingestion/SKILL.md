@@ -5,7 +5,7 @@ description: Procedure for distilling raw files in resources/ into clean updates
 
 # Skill: Resource Ingestion
 
-Use this skill whenever executing [`ingest-resources.prompt.md`](../../prompts/ingest-resources.prompt.md).
+Use this skill whenever executing [`ingest-resources-prompt.md`](../../prompts/ingest-resources-prompt.md).
 
 ## Table of Contents
 

@@ -29,7 +29,7 @@
 | Response logs | [`work/docs/logs/`](../work/docs/logs/) | Full saved responses (`YYYYMMDD/NNN-short-slug.md`) |
 | Project outputs | [`work/`](../work/) | All deliverables (code, research, writing, designs) |
 | User inputs *(read-only)* | [`resources/`](../resources/) | Read-only inbox for user links, docs, and references |
-| Ingestion prompt *(locked)* | [`ingest-resources.prompt.md`](prompts/ingest-resources.prompt.md) | Prompt to turn [`resources/`](../resources/) into [`work/docs/`](../work/docs/) updates |
+| Ingestion prompt *(locked)* | [`ingest-resources-prompt.md`](prompts/ingest-resources-prompt.md) | Prompt to turn [`resources/`](../resources/) into [`work/docs/`](../work/docs/) updates |
 | Skills & specs *(locked)* | [`skills/`](skills/), [`specs/`](specs/) | Reusable procedures and spec templates |
 | Root entry point *(locked)* | [`README.md`](../README.md) | Only `.md` file allowed in project root |
 

@@ -30,7 +30,7 @@ done
 required_files=(
   "_agent/rules/core-ai-agent-rules.md"
   ".harness/AGENTS.md"
-  ".harness/prompts/ingest-resources.prompt.md"
+  ".harness/prompts/ingest-resources-prompt.md"
   "work/docs/STATE.md"
   "work/docs/PLAN.md"
   "work/docs/rules.md"
@@ -87,9 +87,9 @@ while IFS= read -r item_path; do
       continue
       ;;
   esac
-  if ! echo "$base" | grep -Eq '^[a-z0-9-]+(\.[a-z0-9-]+)*$'; then
+  if ! echo "$base" | grep -Eq '^[a-z0-9-]+(\.[a-z0-9]+)?$'; then
     rel_path="${item_path#"$ROOT"/}"
-    report_error "naming" "Non-kebab-case name: $rel_path" "Rename to kebab-case (lowercase-with-dashes)."
+    report_error "naming" "Non-kebab-case name: $rel_path" "Rename to strict kebab-case (lowercase-with-dashes and at most one .ext, e.g. my-file-prompt.md)."
   fi
 done < <(find "$ROOT" -maxdepth 5 -not -path '*/.git*' 2>/dev/null)
 
