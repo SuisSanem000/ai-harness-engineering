@@ -1,16 +1,17 @@
 ---
 name: resource-ingestion
-description: Procedure for distilling raw files in resources/ into clean updates inside work/docs/ while keeping resources/ read-only and root harness files locked.
+description: Single canonical workflow for distilling raw files in resources/ into clean updates inside work/docs/ while keeping resources/ read-only and root harness files locked.
 ---
 
 # Skill: Resource Ingestion
 
-Use this skill whenever executing [`ingest-resources-prompt.md`](../../prompts/ingest-resources-prompt.md).
+Use this skill whenever new or updated files are placed in [`resources/`](../../../resources/).
 
 ## Table of Contents
 
 - [Core Principles](#core-principles)
 - [Step-by-Step Procedure](#step-by-step-procedure)
+- [Target Routing Map](#target-routing-map)
 
 ---
 
@@ -26,11 +27,20 @@ Use this skill whenever executing [`ingest-resources-prompt.md`](../../prompts/i
 
 ## Step-by-Step Procedure
 
-1. Read [`work/docs/STATE.md`](../../../work/docs/STATE.md) and scan [`resources/`](../../../resources/) to identify new or updated files.
-2. Read the new or changed resource files in full.
-3. Route each extracted item into [`work/docs/`](../../../work/docs/):
-   - Project domain rules, standards, or tools -> [`work/docs/rules.md`](../../../work/docs/rules.md)
-   - Milestone plan or deliverable spec -> [`work/docs/PLAN.md`](../../../work/docs/PLAN.md) or a spec in [`work/docs/`](../../../work/docs/)
-   - Only if explicitly requested by the user -> [`core-ai-agent-rules.md`](../../../_agent/rules/core-ai-agent-rules.md) or [`.harness/skills/`](../)
-4. Check for contradictions with existing rules; if found, stop and ask the user.
-5. Record the update in [`work/docs/STATE.md`](../../../work/docs/STATE.md) and run [`check-harness.sh`](../../scripts/check-harness.sh).
+1. Read [`work/docs/STATE.md`](../../../work/docs/STATE.md) and scan [`resources/`](../../../resources/) (skipping boilerplate in [`inbox.md`](../../../resources/inbox.md)) to find new or updated files.
+2. Read the new or changed resource files in full and extract concrete rules, domain facts, workflows, constraints, tools, and done criteria.
+3. Route each extracted item using the [Target Routing Map](#target-routing-map) below.
+4. If a new resource contradicts an existing rule in [`core-ai-agent-rules.md`](../../../_agent/rules/core-ai-agent-rules.md) or [`work/docs/rules.md`](../../../work/docs/rules.md), list the conflict clearly and ask the user before overwriting.
+5. Record the update in **Ingested Resources & Changelog** in [`work/docs/STATE.md`](../../../work/docs/STATE.md), run [`check-harness.sh`](../../scripts/check-harness.sh), and summarize what changed.
+
+---
+
+## Target Routing Map
+
+| What Was Found in `resources/` | Where to Put It |
+| :--- | :--- |
+| Project-specific rules, domain facts, tools | [`work/docs/rules.md`](../../../work/docs/rules.md) |
+| Concrete project goals, milestones, or plans | [`work/docs/PLAN.md`](../../../work/docs/PLAN.md) |
+| Detailed deliverable specs | [`work/docs/`](../../../work/docs/) (using [`000-template-spec.md`](../../specs/000-template-spec.md)) |
+| Project status & ingestion log | [`work/docs/STATE.md`](../../../work/docs/STATE.md) |
+| Universal harness changes *(only if explicitly requested)* | [`core-ai-agent-rules.md`](../../../_agent/rules/core-ai-agent-rules.md) or [`.harness/skills/`](../) |

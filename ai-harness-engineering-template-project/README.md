@@ -1,30 +1,40 @@
 # AI Harness Engineering — Universal Project Template
 
-> **Harness Engineering in one line:** `Agent = Model + Harness`. Copy this template to bootstrap **any** project—software, writing, research, design, operations, or learning. The root harness is **rock-solid and locked**; all project work and work docs stay cleanly inside [`work/`](work/).
-
-**Next Step:** Drop your initial notes or files into [`resources/`](resources/) and run [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md).
+> **Harness Engineering in one line:** `Agent = Model + Harness`. Copy this template to bootstrap **any** project—software, writing, research, design, operations, or learning. Root harness files stay **locked**; all project work and work docs live inside [`work/`](work/).
 
 ## Table of Contents
 
-- [How to Update This Project from Your Resources](#how-to-update-this-project-from-your-resources)
+- [Where to Start in a New Project](#where-to-start-in-a-new-project)
+- [How to Update from Your Resources](#how-to-update-from-your-resources)
 - [Project Map](#project-map)
 - [Locked Harness vs. Project Work](#locked-harness-vs-project-work)
-- [Quick Start](#quick-start)
 - [Glossary](#glossary)
 
 ---
 
-## How to Update This Project from Your Resources
+## Where to Start in a New Project
 
-1. **Drop your resources** (links, docs, notes, style guides, or references) into [`resources/`](resources/) (read-only for agents—see [`inbox.md`](resources/inbox.md)).
-2. **Use the resource-ingestion prompt:** [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md)
-3. **Tell your AI agent** (copy-paste):
+1. **Copy this template folder** to your new project location.
+2. *(Optional)* Drop initial notes, links, or specs into [`resources/`](resources/).
+3. **Tell your AI agent to read [`.harness/AGENTS.md`](.harness/AGENTS.md):**
 
 ```text
-I put new resources in resources/. Read .harness/prompts/ingest-resources-prompt.md and follow it to update the project rules, plans, and work docs.
+Read .harness/AGENTS.md and start this project.
 ```
 
-The agent will distill your resources into [`work/docs/rules.md`](work/docs/rules.md) and [`work/docs/PLAN.md`](work/docs/PLAN.md), log the update in [`work/docs/STATE.md`](work/docs/STATE.md), and leave root harness files untouched.
+[`.harness/AGENTS.md`](.harness/AGENTS.md) is the **single AI entry point**. It tells the agent to load your rules, ingest anything in [`resources/`](resources/) via [`resource-ingestion`](.harness/skills/resource-ingestion/SKILL.md), and draft [`work/docs/PLAN.md`](work/docs/PLAN.md) before touching [`work/`](work/).
+
+---
+
+## How to Update from Your Resources
+
+Whenever you add new links, docs, or rules into [`resources/`](resources/) (read-only—see [`inbox.md`](resources/inbox.md)), tell your AI agent:
+
+```text
+I put new resources in resources/. Follow .harness/skills/resource-ingestion/SKILL.md to update work/docs/.
+```
+
+The agent will update [`work/docs/rules.md`](work/docs/rules.md), [`work/docs/PLAN.md`](work/docs/PLAN.md), and [`work/docs/STATE.md`](work/docs/STATE.md), and run [`check-harness.sh`](.harness/scripts/check-harness.sh).
 
 ---
 
@@ -32,17 +42,18 @@ The agent will distill your resources into [`work/docs/rules.md`](work/docs/rule
 
 ```text
 ai-harness-engineering-template-project/
-├── README.md                                  # Locked: only .md file in root
+├── README.md                                  # Locked: only .md file in root (human start guide)
 ├── .gitignore                                 # Locked: OS, editor, env, log, & cache ignores
 ├── .gemini/settings.json                      # Locked: context pointer for CLI agents
 ├── _agent/                                    # Locked: universal always-on agent rules
 │   └── rules/core-ai-agent-rules.md
-├── .harness/                                  # Locked: agent map, prompts, skills, & checks
-│   ├── AGENTS.md
-│   ├── prompts/ingest-resources-prompt.md
+├── .harness/                                  # Locked: AI entry point, skills, specs, & checks
+│   ├── AGENTS.md                              # Single AI entry point (<= 100 lines)
 │   ├── skills/
-│   ├── specs/
-│   └── scripts/check-harness.sh
+│   │   ├── resource-ingestion/SKILL.md        # Canonical workflow to ingest resources/
+│   │   └── spec-and-cold-review/SKILL.md      # Spec & cold-review workflow
+│   ├── specs/000-template-spec.md             # Reusable spec template
+│   └── scripts/check-harness.sh               # 8 deterministic structure & hygiene checks
 ├── resources/                                 # Read-only inbox for user links, docs, & notes
 │   └── inbox.md
 └── work/                                      # All project work & work docs live here
@@ -63,17 +74,7 @@ ai-harness-engineering-template-project/
 | **User Inputs** | [`resources/`](resources/) | **No** *(read-only for agents)* | Raw links, docs, and references added by you |
 | **Project Work & Docs** | [`work/`](work/) and [`work/docs/`](work/docs/) | **Yes** | Everything your project produces: code, research, plans, state, rules, logs |
 
----
-
-## Quick Start
-
-1. **Copy this folder** when starting any new project.
-2. **Add initial context** to [`resources/`](resources/) and run [`ingest-resources-prompt.md`](.harness/prompts/ingest-resources-prompt.md).
-3. **Check harness hygiene** anytime with:
-
-```bash
-bash .harness/scripts/check-harness.sh
-```
+Verify harness hygiene anytime with `bash .harness/scripts/check-harness.sh`.
 
 ---
 
@@ -81,6 +82,6 @@ bash .harness/scripts/check-harness.sh
 
 | Term | Plain-English Meaning |
 | :--- | :--- |
-| **Harness** | The locked root folders, rules, prompts, skills, and checks around an AI model that keep work reliable. |
+| **Harness** | The locked root folders, rules, skills, and checks around an AI model that keep work reliable. |
 | **Git Mode** | Setting in [`work/docs/STATE.md`](work/docs/STATE.md) controlling whether commits stay local (`local-only`) or push to a remote. |
 | **Spec** | A short plan describing what will be built and how it will be checked before starting large work. |

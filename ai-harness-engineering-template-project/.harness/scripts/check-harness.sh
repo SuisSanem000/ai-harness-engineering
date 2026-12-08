@@ -30,7 +30,7 @@ done
 required_files=(
   "_agent/rules/core-ai-agent-rules.md"
   ".harness/AGENTS.md"
-  ".harness/prompts/ingest-resources-prompt.md"
+  ".harness/skills/resource-ingestion/SKILL.md"
   "work/docs/STATE.md"
   "work/docs/PLAN.md"
   "work/docs/rules.md"

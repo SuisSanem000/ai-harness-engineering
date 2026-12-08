@@ -15,9 +15,9 @@ Drop any project inputs here—links, documentation, notes, style guides, domain
 
 After adding or updating files here, tell your AI agent:
 
-> I put new resources in `resources/`. Read `.harness/prompts/ingest-resources-prompt.md` and follow it to update the project rules, plans, and work docs.
+> I put new resources in `resources/`. Follow `.harness/skills/resource-ingestion/SKILL.md` to update `work/docs/`.
 
-Prompt template link: [`ingest-resources-prompt.md`](../.harness/prompts/ingest-resources-prompt.md)
+Canonical skill link: [`resource-ingestion`](../.harness/skills/resource-ingestion/SKILL.md)
 
 ---
 
