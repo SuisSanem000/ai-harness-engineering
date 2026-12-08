@@ -42,6 +42,7 @@ Living status, version-control mode, and changelog for this project.
 | Date | Resource(s) / Milestone | Files Updated | Summary |
 | :--- | :--- | :--- | :--- |
 | 2026-12-08 | Universal rules injected | [`_agent/rules/core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`docs/STATE.md`](STATE.md), [`docs/PLAN.md`](PLAN.md), [`docs/rules.md`](rules.md) | Consolidated universal rules and single-source state tracking into template. |
+| 2026-12-08 | Git & kebab-case rules | [`_agent/rules/core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`.gitignore`](../.gitignore), [`check-harness.sh`](../.harness/scripts/check-harness.sh) | Reinforced atomic short-message commits, proper `.gitignore`, and `kebab-case` for all folders/files. |
 
 ---
 

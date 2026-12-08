@@ -56,8 +56,8 @@ Always-on behavior rules for any project, regardless of topic.
 ## 4. Workspace Boundaries and Naming
 
 - **`resources/` is strictly read-only:** **NEVER** create, edit, move, rename, or delete anything inside [`resources/`](../../resources/). If a file from [`resources/`](../../resources/) is needed for work, copy it to a working folder and leave [`resources/`](../../resources/) untouched.
-- **Naming (`lowercase-with-dashes`):** Use `lowercase-with-dashes` (kebab-case) for all agent-created folders, docs, logs, and files.
-  - Exceptions: standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`, `AGENTS.md`, `SKILL.md`) and names required by external tools or the user.
+- **Naming (`kebab-case` / `lowercase-with-dashes`):** Always use `kebab-case` (`lowercase-with-dashes`) for **all** folders and files all the time.
+  - Exceptions: standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`, `AGENTS.md`, `SKILL.md`) and names strictly required by external tools or the user.
 - **Simple, flat, single-source structure:**
   - Keep folder layouts simple and minimal—avoid creating many overlapping files or folders.
   - Store each piece of information in **one** clear canonical place; remove duplicates when reorganizing.
@@ -79,12 +79,12 @@ Always-on behavior rules for any project, regardless of topic.
 
 *Applies only when the workspace is a Git repository or the user asks to initialize one.*
 
-- **Atomic commits:** Commit after every logical change with a short, clear message describing the change. Never bundle unrelated edits.
+- **Atomic commits after every change:** Commit after **each** logical change with a clear, short commit message describing what changed and why. Never bundle unrelated edits.
 - **Explicit push policy:** Follow `Git Mode` in [`docs/STATE.md`](../../docs/STATE.md):
   - `local-only` *(default)*: Commit locally only; **never** push to any remote.
   - `private-remote`: Commit and push after every logical change.
   - `public-deliverable`: Push only clean, decoupled deliverables when explicitly approved by the user.
-- **Repository hygiene:** Keep [`.gitignore`](../../.gitignore) updated for local, cache, or private files. Never commit secrets or nested `.git/` folders.
+- **Proper `.gitignore` and repository hygiene:** Maintain a proper [`.gitignore`](../../.gitignore) covering OS files (`.DS_Store`, `Thumbs.db`), editors, secrets/env files (`.env*`), logs/temp files, and build/dependency caches. Never commit secrets or nested `.git/` folders.
 
 ---
 
@@ -93,3 +93,4 @@ Always-on behavior rules for any project, regardless of topic.
 | Date | Change |
 | :--- | :--- |
 | 2026-12-08 | Initial consolidated universal rules extracted from past projects (topic-agnostic, `trigger: always_on`), with relative workspace links wired for this template. |
+| 2026-12-08 | Reinforced: commit after each change with short clear message, maintain a proper `.gitignore`, and enforce `kebab-case` for all folders and files all the time. |
