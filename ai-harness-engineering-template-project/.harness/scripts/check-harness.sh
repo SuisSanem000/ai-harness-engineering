@@ -22,18 +22,18 @@ for md_file in "$ROOT"/*.md "$ROOT"/*.MD; do
   [ -e "$md_file" ] || continue
   base="$(basename "$md_file")"
   if [ "$base" != "README.md" ]; then
-    report_error "root-hygiene" "Disallowed root markdown file: $base" "Move $base into .harness/, docs/, or resources/ so README.md is the only .md file in project root."
+    report_error "root-hygiene" "Disallowed root markdown file: $base" "Move $base into work/docs/, .harness/, or resources/ so README.md is the only .md file in project root."
   fi
 done
 
-# 2. Required Structure
+# 2. Required Structure & Clean Separation (work/ vs root harness)
 required_files=(
   "_agent/rules/core-ai-agent-rules.md"
   ".harness/AGENTS.md"
   ".harness/prompts/ingest-resources.prompt.md"
-  "docs/STATE.md"
-  "docs/PLAN.md"
-  "docs/rules.md"
+  "work/docs/STATE.md"
+  "work/docs/PLAN.md"
+  "work/docs/rules.md"
 )
 for req in "${required_files[@]}"; do
   if [ ! -f "$ROOT/$req" ]; then
@@ -41,10 +41,16 @@ for req in "${required_files[@]}"; do
   fi
 done
 
-required_dirs=("resources" "workspace" "docs/logs" ".harness/skills" ".harness/specs" "_agent/rules")
+required_dirs=("resources" "work" "work/docs" "work/docs/logs" ".harness/skills" ".harness/specs" "_agent/rules")
 for req_dir in "${required_dirs[@]}"; do
   if [ ! -d "$ROOT/$req_dir" ]; then
     report_error "structure" "Missing required directory: $req_dir" "Create directory $req_dir."
+  fi
+done
+
+for legacy_dir in "docs" "workspace"; do
+  if [ -d "$ROOT/$legacy_dir" ]; then
+    report_error "structure" "Stale root directory '$legacy_dir/' found." "All project work and work docs belong inside work/ (work/docs/)."
   fi
 done
 
@@ -52,7 +58,7 @@ done
 if [ -f "$ROOT/.harness/AGENTS.md" ]; then
   line_count="$(wc -l < "$ROOT/.harness/AGENTS.md" | tr -d ' ')"
   if [ "$line_count" -gt 100 ]; then
-    report_error "lean-context" ".harness/AGENTS.md has $line_count lines (limit: 100)." "Move universal rules to _agent/rules/, project rules to docs/rules.md, and workflows to .harness/skills/."
+    report_error "lean-context" ".harness/AGENTS.md has $line_count lines (limit: 100)." "Move universal rules to _agent/rules/, project rules to work/docs/rules.md, and workflows to .harness/skills/."
   fi
 fi
 

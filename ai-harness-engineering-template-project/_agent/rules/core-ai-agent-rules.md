@@ -20,10 +20,10 @@ Always-on behavior rules for any project, regardless of topic.
 
 ## 1. Response Logging and Link-Only Chat
 
-- **Save every full response to a log file:** Write the complete response to `[docs/logs/](../../docs/logs/)YYYYMMDD/NNN-short-slug.md` (create folders automatically if missing).
+- **Save every full response to a log file:** Write the complete response to [`work/docs/logs/`](../../work/docs/logs/)`YYYYMMDD/NNN-short-slug.md` (create folders automatically if missing).
   - Use a 3-digit sequential counter per day (`001`, `002`, `003`, ...).
   - Do **not** repeat the date or time in the filename (the `YYYYMMDD/` folder already stores the date).
-  - Example: `docs/logs/20261208/001-initial-plan.md`.
+  - Example: `work/docs/logs/20261208/001-initial-plan.md`.
 - **Reply in chat with ONLY the link:** In chat, send **only** a clickable `file://` link to that log file—never duplicate the response body in chat.
 - **Direct chat exception:** Only write the answer directly in chat when the user explicitly asks to reply in chat.
 
@@ -45,8 +45,8 @@ Always-on behavior rules for any project, regardless of topic.
 ## 3. Planning, Honesty, and Verification
 
 - **Study first, plan first, act on approval:**
-  - Read existing workspace files, [`docs/STATE.md`](../../docs/STATE.md) (if present), and [`resources/`](../../resources/) (read-only) before proposing changes.
-  - Before major work or restructuring, write or update [`docs/PLAN.md`](../../docs/PLAN.md) (goal, scope/non-goals, ordered steps, verification) and wait for user approval.
+  - Read existing [`work/`](../../work/) files, [`work/docs/STATE.md`](../../work/docs/STATE.md) (if present), and [`resources/`](../../resources/) (read-only) before proposing changes.
+  - Before major work or restructuring, write or update [`work/docs/PLAN.md`](../../work/docs/PLAN.md) (goal, scope/non-goals, ordered steps, verification) and wait for user approval.
 - **Never guess:** If information is not found in the workspace or sources, state clearly that it was not found instead of guessing.
 - **Verify directly before claiming done:** Never claim a task is complete based on assumptions. Check that all requested deliverables exist, match the goal, and have working links (and verify any documented steps or examples actually work).
 - **Minimal, surgical changes:** Make targeted edits rather than rewriting working files from scratch unless approved. Do not add unrequested files or extra complexity.
@@ -55,23 +55,23 @@ Always-on behavior rules for any project, regardless of topic.
 
 ## 4. Workspace Boundaries and Naming
 
-- **`resources/` is strictly read-only:** **NEVER** create, edit, move, rename, or delete anything inside [`resources/`](../../resources/). If a file from [`resources/`](../../resources/) is needed for work, copy it to a working folder and leave [`resources/`](../../resources/) untouched.
+- **Root harness is locked (rock-solid):** **NEVER** edit, move, rename, or delete anything inside [`_agent/`](../), [`.harness/`](../../.harness/), [`.gemini/`](../../.gemini/), [`README.md`](../../README.md), or [`.gitignore`](../../.gitignore) unless the user explicitly asks for a harness change or an approved project spec explicitly requires it.
+- **All project work stays in `work/`:** Keep all project outputs, code, research, notes, and project docs ([`work/docs/`](../../work/docs/)) strictly inside [`work/`](../../work/).
+- **`resources/` is strictly read-only:** **NEVER** create, edit, move, rename, or delete anything inside [`resources/`](../../resources/). If a file from [`resources/`](../../resources/) is needed for work, copy it to [`work/`](../../work/) and leave [`resources/`](../../resources/) untouched.
 - **Naming (`kebab-case` / `lowercase-with-dashes`):** Always use `kebab-case` (`lowercase-with-dashes`) for **all** folders and files all the time.
   - Exceptions: standard uppercase entry points (`README.md`, `STATE.md`, `PLAN.md`, `AGENTS.md`, `SKILL.md`) and names strictly required by external tools or the user.
 - **Simple, flat, single-source structure:**
-  - Keep folder layouts simple and minimal—avoid creating many overlapping files or folders.
   - Store each piece of information in **one** clear canonical place; remove duplicates when reorganizing.
   - **Never** create folder shortcuts, aliases, or symlinks.
-- **Clear entry point:** Keep root [`README.md`](../../README.md) short and current (project overview, folder map, and next step). Create starter docs ([`README.md`](../../README.md), [`docs/STATE.md`](../../docs/STATE.md), [`docs/PLAN.md`](../../docs/PLAN.md)) automatically on first use only as needed by the project.
-- **Clean deliverables and privacy:** Never leak secrets, personal credentials, or local machine paths (`/Users/...`) into docs or shareable outputs. Keep external/public deliverables fully decoupled from private folders ([`resources/`](../../resources/), [`docs/logs/`](../../docs/logs/), [`_agent/`](../)).
+- **Clean deliverables and privacy:** Never leak secrets, personal credentials, or local machine paths (`/Users/...`) into docs or shareable outputs. Keep external/public deliverables inside [`work/`](../../work/) fully decoupled from private folders ([`resources/`](../../resources/), [`work/docs/logs/`](../../work/docs/logs/), [`_agent/`](../)).
 
 ---
 
 ## 5. Living State and Self-Updating Rules
 
-- **Update `docs/STATE.md` after every milestone:** Keep current status, `Git Mode`, short checklist, blockers, next step, and a 1-line changelog row up to date. Update root [`README.md`](../../README.md) whenever overview, layout, or next step changes.
-- **Self-updating rules:** Whenever the user adds, changes, or corrects a general agent preference in chat, immediately update this file (or the relevant file in [`_agent/rules/`](.)) and add a row to [Rule History](#rule-history).
-- **Keep `_agent/` topic-agnostic:** Put only universal agent behavior rules in [`_agent/rules/`](.). Store project-specific facts, context, and domain rules in [`docs/`](../../docs/) so [`_agent/`](../) stays reusable across any project.
+- **Update `work/docs/STATE.md` after every milestone:** Keep current status, `Git Mode`, short checklist, blockers, next step, and a 1-line changelog row up to date inside [`work/docs/STATE.md`](../../work/docs/STATE.md).
+- **Self-updating rules (explicitly approved):** Only when the user explicitly adds, changes, or corrects a general agent preference, update this file (or the relevant file in [`_agent/rules/`](.)) and add a row to [Rule History](#rule-history).
+- **Keep `_agent/` topic-agnostic:** Put only universal agent behavior rules in [`_agent/rules/`](.). Store all project-specific facts, context, and domain rules in [`work/docs/`](../../work/docs/) so root harness files stay untouched across projects.
 
 ---
 
@@ -80,11 +80,11 @@ Always-on behavior rules for any project, regardless of topic.
 *Applies only when the workspace is a Git repository or the user asks to initialize one.*
 
 - **Atomic commits after every change:** Commit after **each** logical change with a clear, short commit message describing what changed and why. Never bundle unrelated edits.
-- **Explicit push policy:** Follow `Git Mode` in [`docs/STATE.md`](../../docs/STATE.md):
+- **Explicit push policy:** Follow `Git Mode` in [`work/docs/STATE.md`](../../work/docs/STATE.md):
   - `local-only` *(default)*: Commit locally only; **never** push to any remote.
   - `private-remote`: Commit and push after every logical change.
   - `public-deliverable`: Push only clean, decoupled deliverables when explicitly approved by the user.
-- **Proper `.gitignore` and repository hygiene:** Maintain a proper [`.gitignore`](../../.gitignore) covering OS files (`.DS_Store`, `Thumbs.db`), editors, secrets/env files (`.env*`), logs/temp files, and build/dependency caches. Never commit secrets or nested `.git/` folders.
+- **Proper `.gitignore` and repository hygiene:** Keep [`.gitignore`](../../.gitignore) complete for OS files (`.DS_Store`, `Thumbs.db`), editors, secrets/env files (`.env*`), logs/temp files, and build/dependency caches. Never commit secrets or nested `.git/` folders.
 
 ---
 
@@ -94,3 +94,4 @@ Always-on behavior rules for any project, regardless of topic.
 | :--- | :--- |
 | 2026-12-08 | Initial consolidated universal rules extracted from past projects (topic-agnostic, `trigger: always_on`), with relative workspace links wired for this template. |
 | 2026-12-08 | Reinforced: commit after each change with short clear message, maintain a proper `.gitignore`, and enforce `kebab-case` for all folders and files all the time. |
+| 2026-12-08 | Locked root harness (`_agent/`, `.harness/`, `.gemini/`, `README.md`, `.gitignore`) and moved all project work and docs (`STATE.md`, `PLAN.md`, `rules.md`, `logs/`) inside `work/`. |

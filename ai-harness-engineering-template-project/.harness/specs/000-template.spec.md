@@ -1,6 +1,6 @@
 # Spec NNN: Title
 
-Reusable spec template for non-trivial deliverables.
+Reusable spec template for non-trivial deliverables inside [`work/`](../../work/).
 
 ## Table of Contents
 
@@ -27,7 +27,7 @@ Reusable spec template for non-trivial deliverables.
 
 ## Deliverables
 
-- [`workspace/`](../../workspace/)`<path-or-artifact>`: `<Purpose and format.>`
+- [`work/`](../../work/)`<path-or-artifact>`: `<Purpose and format.>`
 
 ---
 
@@ -40,7 +40,7 @@ Reusable spec template for non-trivial deliverables.
 
 ## Constraints & Rules Applied
 
-- References [`docs/rules.md`](../../docs/rules.md) sections: `<list relevant sections>`.
+- References [`work/docs/rules.md`](../../work/docs/rules.md) sections: `<list relevant sections>`.
 
 ---
 

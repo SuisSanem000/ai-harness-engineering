@@ -3,8 +3,8 @@
     "fileName": [
       ".harness/AGENTS.md",
       "_agent/rules/core-ai-agent-rules.md",
-      "docs/STATE.md",
-      "docs/rules.md"
+      "work/docs/STATE.md",
+      "work/docs/rules.md"
     ]
   },
   "mcpServers": {}
