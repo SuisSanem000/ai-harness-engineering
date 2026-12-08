@@ -72,19 +72,20 @@ if [ -d "$ROOT/.harness/skills" ]; then
   done
 fi
 
-# 5. Naming (lowercase-with-dashes): markdown files in docs/, _agent/, .harness/, resources/
-while IFS= read -r md_path; do
-  base="$(basename "$md_path")"
+# 5. Naming (kebab-case / lowercase-with-dashes): all folders and files
+while IFS= read -r item_path; do
+  [ "$item_path" = "$ROOT" ] && continue
+  base="$(basename "$item_path")"
   case "$base" in
-    README.md|STATE.md|PLAN.md|AGENTS.md|SKILL.md)
+    .git|.gitignore|.gitkeep|.gemini|.harness|_agent|README.md|STATE.md|PLAN.md|AGENTS.md|SKILL.md)
       continue
       ;;
   esac
-  if ! echo "$base" | grep -Eq '^[a-z0-9-]+(\.[a-z0-9-]+)*\.md$'; then
-    rel_path="${md_path#"$ROOT"/}"
-    report_error "naming" "Non-kebab-case filename: $rel_path" "Rename to lowercase-with-dashes (exceptions: README.md, STATE.md, PLAN.md, AGENTS.md, SKILL.md)."
+  if ! echo "$base" | grep -Eq '^[a-z0-9-]+(\.[a-z0-9-]+)*$'; then
+    rel_path="${item_path#"$ROOT"/}"
+    report_error "naming" "Non-kebab-case name: $rel_path" "Rename to kebab-case (lowercase-with-dashes)."
   fi
-done < <(find "$ROOT/docs" "$ROOT/_agent" "$ROOT/.harness" "$ROOT/resources" -type f -name '*.md' 2>/dev/null)
+done < <(find "$ROOT" -maxdepth 5 -not -path '*/.git*' 2>/dev/null)
 
 # 6. No Local Machine Paths: catch /Users/<name>/ or /home/<name>/ inside .md files
 while IFS= read -r md_path; do
@@ -100,10 +101,21 @@ while IFS= read -r symlink_path; do
   report_error "no-symlinks" "Symlink detected: $rel_path" "Remove symlink $rel_path; never create folder shortcuts or symlinks."
 done < <(find "$ROOT" -type l 2>/dev/null)
 
+# 8. Proper .gitignore
+if [ ! -f "$ROOT/.gitignore" ]; then
+  report_error "gitignore" "Missing .gitignore in project root." "Create a proper .gitignore covering OS, editor, env, log, and cache files."
+else
+  for pattern in ".DS_Store" ".env" "*.log"; do
+    if ! grep -Fq "$pattern" "$ROOT/.gitignore"; then
+      report_error "gitignore" ".gitignore is missing '$pattern'." "Add '$pattern' to .gitignore."
+    fi
+  done
+fi
+
 if [ "$ERRORS" -gt 0 ]; then
   echo "" >&2
   echo "[harness:check] FAILED ($ERRORS violation(s))." >&2
   exit 1
 fi
 
-echo "[harness:check] All 7 generic harness invariants passed."
+echo "[harness:check] All 8 generic harness invariants passed."
