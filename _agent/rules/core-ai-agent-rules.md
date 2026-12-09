@@ -11,6 +11,7 @@ Always-on behavior rules for this repository.
 - [1. Git Commits and Proper `.gitignore`](#1-git-commits-and-proper-gitignore)
 - [2. Naming (`kebab-case`) and Workspace Boundaries](#2-naming-kebab-case-and-workspace-boundaries)
 - [3. Honesty, Verification, and Minimal Changes](#3-honesty-verification-and-minimal-changes)
+- [4. Session Context & State Handoff](#4-session-context--state-handoff)
 - [Rule History](#rule-history)
 
 ---
@@ -38,9 +39,17 @@ Always-on behavior rules for this repository.
 
 ---
 
+## 4. Session Context & State Handoff
+
+- **Starting a new chat:** Read [`work/docs/STATE.md`](../../work/docs/STATE.md) and the latest log in [`work/docs/logs/`](../../work/docs/logs/) before taking action or proposing changes.
+- **Updating state before closing:** Automatically update [`work/docs/STATE.md`](../../work/docs/STATE.md) (`<= 150` lines) after every completed task or whenever the user says `"wrap up"`, `"handoff"`, or `"new chat"`, and save the full response to [`work/docs/logs/`](../../work/docs/logs/).
+
+---
+
 ## Rule History
 
 | Date | Change |
 | :--- | :--- |
 | 2026-12-08 | Added always-on rules for atomic short-message commits, proper `.gitignore`, and strict `kebab-case` folder/file naming. |
 | 2026-12-08 | Clarified strict single-extension `kebab-case` (no multi-dot suffixes like `.prompt.md` or `.spec.md`). |
+| 2026-12-09 | Added automatic Session Context & State Handoff (`work/docs/STATE.md` + `work/docs/logs/`). |

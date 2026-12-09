@@ -15,14 +15,14 @@
 
 | Before | Your Prompt Added | Merged Result |
 | :--- | :--- | :--- |
-| [`.harness/AGENTS.md`](../../../ai-harness-engineering-template-project/.harness/AGENTS.md) only covered starting a **new empty project** (`Case A`: load rules, ingest `resources/`, draft `work/docs/PLAN.md`). | Full 5-step workflow for dropping `ai-harness-engineering-template-project/` inside an **existing project** without breaking runtime/build/test paths, merging `.gitignore`, adapting `check-harness.sh`, deleting the copied folder, and logging `001-harness-adoption.md`. | Both **Case A (New Project)** and **Case B (Existing Project)** now live together in [`.harness/AGENTS.md`](../../../ai-harness-engineering-template-project/.harness/AGENTS.md) (72 lines total, under the 100-line limit). |
-| [`README.md`](../../../ai-harness-engineering-template-project/README.md) repeated what `.harness/AGENTS.md` does. | — | [`README.md`](../../../ai-harness-engineering-template-project/README.md) now stays strictly a human start guide with the two one-line commands to give your agent. |
+| [`.harness/AGENTS.md`](../../../../ai-harness-engineering-template-project/.harness/AGENTS.md) only covered starting a **new empty project** (`Case A`: load rules, ingest `resources/`, draft `work/docs/PLAN.md`). | Full 5-step workflow for dropping `ai-harness-engineering-template-project/` inside an **existing project** without breaking runtime/build/test paths, merging `.gitignore`, adapting `check-harness.sh`, deleting the copied folder, and logging `001-harness-adoption.md`. | Both **Case A (New Project)** and **Case B (Existing Project)** now live together in [`.harness/AGENTS.md`](../../../../ai-harness-engineering-template-project/.harness/AGENTS.md) (72 lines total, under the 100-line limit). |
+| [`README.md`](../../../../ai-harness-engineering-template-project/README.md) repeated what `.harness/AGENTS.md` does. | — | [`README.md`](../../../../ai-harness-engineering-template-project/README.md) now stays strictly a human start guide with the two one-line commands to give your agent. |
 
 ---
 
 ## Where to Put It & What to Say
 
-Do **not** create a separate prompt file or `prompts/` folder—keeping everything in [`.harness/AGENTS.md`](../../../ai-harness-engineering-template-project/.harness/AGENTS.md) avoids duplicate instructions and keeps `README.md` as the only `.md` file in root.
+Do **not** create a separate prompt file or `prompts/` folder—keeping everything in [`.harness/AGENTS.md`](../../../../ai-harness-engineering-template-project/.harness/AGENTS.md) avoids duplicate instructions and keeps `README.md` as the only `.md` file in root.
 
 - **When you copy `ai-harness-engineering-template-project/` inside an existing project**, tell that project's AI agent:
 
