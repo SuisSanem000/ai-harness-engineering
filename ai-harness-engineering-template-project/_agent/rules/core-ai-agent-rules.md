@@ -69,7 +69,8 @@ Always-on behavior rules for any project, regardless of topic.
 
 ## 5. Living State and Self-Updating Rules
 
-- **Update `work/docs/STATE.md` after every milestone:** Keep current status, `Git Mode`, short checklist, blockers, next step, and a 1-line changelog row up to date inside [`work/docs/STATE.md`](../../work/docs/STATE.md).
+- **Update `work/docs/STATE.md` automatically (Session Handoff):** Update [`work/docs/STATE.md`](../../work/docs/STATE.md) at the end of every completed task, milestone, or code change, and whenever the user says `"wrap up"`, `"handoff"`, or `"new chat"`—do not wait to be asked. Keep it concise and factual (`<= 150` lines) with **Current Status**, **Completed Recently** (with exact file paths), **Active Decisions & Constraints**, and **Next Immediate Step**.
+- **New chat startup:** At the start of every new conversation, read [`work/docs/STATE.md`](../../work/docs/STATE.md), [`work/docs/PLAN.md`](../../work/docs/PLAN.md), and the latest log file in [`work/docs/logs/`](../../work/docs/logs/) before taking action or proposing changes.
 - **Self-updating rules (explicitly approved):** Only when the user explicitly adds, changes, or corrects a general agent preference, update this file (or the relevant file in [`_agent/rules/`](.)) and add a row to [Rule History](#rule-history).
 - **Keep `_agent/` topic-agnostic:** Put only universal agent behavior rules in [`_agent/rules/`](.). Store all project-specific facts, context, and domain rules in [`work/docs/`](../../work/docs/) so root harness files stay untouched across projects.
 
@@ -93,3 +94,4 @@ Always-on behavior rules for any project, regardless of topic.
 | 2026-12-08 | Locked root harness (`_agent/`, `.harness/`, `.gemini/`, `README.md`, `.gitignore`) and moved all project work and docs (`STATE.md`, `PLAN.md`, `rules.md`, `logs/`) inside `work/`. |
 | 2026-12-08 | Clarified strict single-extension `kebab-case` for all folders and files (no multi-dot suffixes like `.prompt.md` or `.spec.md`). |
 | 2026-12-09 | Required always initializing a local Git repo if missing, always committing locally after every change with a short message, and only pushing to GitHub/remotes when explicitly asked. |
+| 2026-12-09 | Added automatic Session Context & State Handoff (`<= 150` lines in `work/docs/STATE.md`, new-chat startup read order, and `"wrap up"` / `"handoff"` / `"new chat"` triggers). |

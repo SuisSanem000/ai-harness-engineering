@@ -5,6 +5,7 @@
 ## Table of Contents
 
 - [Where to Start](#where-to-start)
+- [New Chat Handoff](#new-chat-handoff)
 - [How to Update from Your Resources](#how-to-update-from-your-resources)
 - [Project Map](#project-map)
 - [Locked Harness vs. Project Work](#locked-harness-vs-project-work)
@@ -26,6 +27,19 @@ Read .harness/AGENTS.md and start this project.
 
 ```text
 Read ai-harness-engineering-template-project/.harness/AGENTS.md and adopt this harness into the project.
+```
+
+---
+
+## New Chat Handoff
+
+Start a fresh chat after each feature or milestone without losing context:
+
+- **Before switching chats:** The agent updates [`work/docs/STATE.md`](work/docs/STATE.md) automatically after every finished task. If you stop mid-task, just say: `handoff` (or `wrap up` / `new chat`).
+- **In the new chat:** Tell the agent:
+
+```text
+Read .harness/AGENTS.md, check work/docs/STATE.md, and continue with the next step.
 ```
 
 ---
