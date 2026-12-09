@@ -13,7 +13,7 @@ Always-on behavior rules for any project, regardless of topic.
 - [3. Planning, Honesty, and Verification](#3-planning-honesty-and-verification)
 - [4. Workspace Boundaries and Naming](#4-workspace-boundaries-and-naming)
 - [5. Living State and Self-Updating Rules](#5-living-state-and-self-updating-rules)
-- [6. Version Control When Using Git](#6-version-control-when-using-git)
+- [6. Version Control (Always Local Git)](#6-version-control-always-local-git)
 - [Rule History](#rule-history)
 
 ---
@@ -75,15 +75,11 @@ Always-on behavior rules for any project, regardless of topic.
 
 ---
 
-## 6. Version Control When Using Git
+## 6. Version Control (Always Local Git)
 
-*Applies only when the workspace is a Git repository or the user asks to initialize one.*
-
-- **Atomic commits after every change:** Commit after **each** logical change with a clear, short commit message describing what changed and why. Never bundle unrelated edits.
-- **Explicit push policy:** Follow `Git Mode` in [`work/docs/STATE.md`](../../work/docs/STATE.md):
-  - `local-only` *(default)*: Commit locally only; **never** push to any remote.
-  - `private-remote`: Commit and push after every logical change.
-  - `public-deliverable`: Push only clean, decoupled deliverables when explicitly approved by the user.
+- **Always initialize a local Git repository:** If `.git/` does not exist in the project root, run `git init` (with [`.gitignore`](../../.gitignore) in place) and create an initial commit right away.
+- **Always commit locally after every change:** Commit after **each** logical change with a clear, short commit message describing what changed and why. Never bundle unrelated edits.
+- **Only push when explicitly asked:** Keep all commits local (`local-only` by default). **Only** push to GitHub (or any remote) when the user explicitly asks you to push; otherwise keep it local, even if a remote is configured.
 - **Proper `.gitignore` and repository hygiene:** Keep [`.gitignore`](../../.gitignore) complete for OS files (`.DS_Store`, `Thumbs.db`), editors, secrets/env files (`.env*`), logs/temp files, and build/dependency caches. Never commit secrets or nested `.git/` folders.
 
 ---
@@ -96,3 +92,4 @@ Always-on behavior rules for any project, regardless of topic.
 | 2026-12-08 | Reinforced: commit after each change with short clear message, maintain a proper `.gitignore`, and enforce `kebab-case` for all folders and files all the time. |
 | 2026-12-08 | Locked root harness (`_agent/`, `.harness/`, `.gemini/`, `README.md`, `.gitignore`) and moved all project work and docs (`STATE.md`, `PLAN.md`, `rules.md`, `logs/`) inside `work/`. |
 | 2026-12-08 | Clarified strict single-extension `kebab-case` for all folders and files (no multi-dot suffixes like `.prompt.md` or `.spec.md`). |
+| 2026-12-09 | Required always initializing a local Git repo if missing, always committing locally after every change with a short message, and only pushing to GitHub/remotes when explicitly asked. |

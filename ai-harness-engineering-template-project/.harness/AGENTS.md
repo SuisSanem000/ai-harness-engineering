@@ -16,7 +16,7 @@
 
 ### Case A — New Project (template is already the project root)
 
-1. **Load rules & state:** Read [`core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`work/docs/STATE.md`](../work/docs/STATE.md), and [`work/docs/rules.md`](../work/docs/rules.md).
+1. **Load rules & init local Git:** Read [`core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`work/docs/STATE.md`](../work/docs/STATE.md), and [`work/docs/rules.md`](../work/docs/rules.md). If `.git/` is missing, initialize a local Git repo (`git init`) and make an initial commit; always commit locally after every change and push only when explicitly asked.
 2. **Check `resources/`:** If [`resources/`](../resources/) contains files besides [`inbox.md`](../resources/inbox.md), run [`resource-ingestion`](skills/resource-ingestion/SKILL.md) first.
 3. **Plan in `work/docs/PLAN.md`:** Ask the user for their project goal/scope (if not yet given), draft [`work/docs/PLAN.md`](../work/docs/PLAN.md), and wait for approval before building inside [`work/`](../work/).
 
