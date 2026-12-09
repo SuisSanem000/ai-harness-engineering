@@ -4,7 +4,7 @@
 
 ## Table of Contents
 
-- [Where to Start in a New Project](#where-to-start-in-a-new-project)
+- [Where to Start](#where-to-start)
 - [How to Update from Your Resources](#how-to-update-from-your-resources)
 - [Project Map](#project-map)
 - [Locked Harness vs. Project Work](#locked-harness-vs-project-work)
@@ -12,17 +12,21 @@
 
 ---
 
-## Where to Start in a New Project
+## Where to Start
 
-1. **Copy this template folder** to your new project location.
-2. *(Optional)* Drop initial notes, links, or specs into [`resources/`](resources/).
-3. **Tell your AI agent to read [`.harness/AGENTS.md`](.harness/AGENTS.md):**
+[`.harness/AGENTS.md`](.harness/AGENTS.md) is the **single AI entry point** for both new projects and existing-project adoption:
+
+- **Starting a new project:** Copy the contents of this template as your project root, optionally drop notes/links into [`resources/`](resources/), and tell your AI agent:
 
 ```text
 Read .harness/AGENTS.md and start this project.
 ```
 
-[`.harness/AGENTS.md`](.harness/AGENTS.md) is the **single AI entry point**. It tells the agent to load your rules, ingest anything in [`resources/`](resources/) via [`resource-ingestion`](.harness/skills/resource-ingestion/SKILL.md), and draft [`work/docs/PLAN.md`](work/docs/PLAN.md) before touching [`work/`](work/).
+- **Adopting into an existing project:** Copy `ai-harness-engineering-template-project/` inside your existing project folder and tell your AI agent:
+
+```text
+Read ai-harness-engineering-template-project/.harness/AGENTS.md and adopt this harness into the project.
+```
 
 ---
 

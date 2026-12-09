@@ -4,7 +4,7 @@
 
 ## Table of Contents
 
-- [First-Run Bootstrap (Start Any New Project)](#first-run-bootstrap-start-any-new-project)
+- [First-Run Bootstrap (Start Any Project)](#first-run-bootstrap-start-any-project)
 - [Locked Harness vs. Project Work](#locked-harness-vs-project-work)
 - [Rule & Doc Map](#rule--doc-map)
 - [Operating Loop](#operating-loop)
@@ -12,13 +12,21 @@
 
 ---
 
-## First-Run Bootstrap (Start Any New Project)
+## First-Run Bootstrap (Start Any Project)
 
-When the user says *"Read `.harness/AGENTS.md` and start this project"*:
+### Case A — New Project (template is already the project root)
 
 1. **Load rules & state:** Read [`core-ai-agent-rules.md`](../_agent/rules/core-ai-agent-rules.md), [`work/docs/STATE.md`](../work/docs/STATE.md), and [`work/docs/rules.md`](../work/docs/rules.md).
 2. **Check `resources/`:** If [`resources/`](../resources/) contains files besides [`inbox.md`](../resources/inbox.md), run [`resource-ingestion`](skills/resource-ingestion/SKILL.md) first.
 3. **Plan in `work/docs/PLAN.md`:** Ask the user for their project goal/scope (if not yet given), draft [`work/docs/PLAN.md`](../work/docs/PLAN.md), and wait for approval before building inside [`work/`](../work/).
+
+### Case B — Existing Project (`ai-harness-engineering-template-project/` copied inside an existing project)
+
+1. **Study first:** Read the existing project and every file inside `ai-harness-engineering-template-project/` before editing.
+2. **Adopt generic harness first:** Copy `_agent/`, `.harness/`, `.gemini/`, `resources/`, `work/docs/`, `.gitignore`, and `README.md` to the project root, keeping universal harness priority (`README.md` only `.md` in root, `.harness/AGENTS.md` <= 100 lines, locked `_agent/rules/core-ai-agent-rules.md`, single-source docs in `work/docs/`).
+3. **Adapt without breaking integrity:** Keep all existing runtime, source, test, build, CI, and deploy paths working 100% (map tool-required root folders in `work/docs/rules.md` and exclude harness/logs from build contexts if needed). Merge `.gitignore` cleanly, adapt [`check-harness.sh`](scripts/check-harness.sh) only for tool-required filenames/ignores, and consolidate duplicate docs into `work/docs/` matching universal rules (`kebab-case`, Upper-B2 English, TOC, relative links, Glossary).
+4. **Clean up:** Delete `ai-harness-engineering-template-project/` once copied and adapted.
+5. **Verify & log:** Run `bash .harness/scripts/check-harness.sh`, check all `.md` relative links, run the project's build/typecheck/tests, simulate adding a feature to catch rule contradictions, commit locally per `Git Mode`, and save the report to `work/docs/logs/YYYYMMDD/001-harness-adoption.md`.
 
 ---
 
