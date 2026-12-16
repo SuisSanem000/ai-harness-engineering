@@ -24,12 +24,12 @@
 
 - **Startup read order:** On startup or resume, read [`README.md`](../../README.md), [`PROJECT_STATE.md`](PROJECT_STATE.md), [`LATEST_CHECKPOINT.md`](LATEST_CHECKPOINT.md), and ONLY the single most recent `.md` file in the latest `ai-assistant/logs/YYYY-MM-DD/` folder.
 - **First-time template initialization:** Check `Template Status` in [`PROJECT_STATE.md`](PROJECT_STATE.md). If it is `UNINITIALIZED_TEMPLATE` and you are starting a new project from this template:
-  1. Delete all existing `YYYY-MM-DD/` folders inside [`ai-assistant/logs/`](../logs/) (keep `.gitkeep`).
+  1. Delete all existing `YYYY-MM-DD/` folders inside [`ai-assistant/logs/`](../logs/) (keep `.gitkeep`) **only this once**.
   2. Set `Template Status` to `INITIALIZED` and fill in the new project name and goal in [`PROJECT_STATE.md`](PROJECT_STATE.md).
   3. Reset [`LATEST_CHECKPOINT.md`](LATEST_CHECKPOINT.md) and the `Activity Log` in [`README.md`](../../README.md) for the new project.
   4. Write the first session log to `ai-assistant/logs/YYYY-MM-DD/1.md`.
   5. Commit the initialized state locally.
-  *(When maintaining the template repository itself, keep `Template Status: UNINITIALIZED_TEMPLATE`.)*
+  *(Once `Template Status` is `INITIALIZED`, **never** clear, prune, or delete logs in [`ai-assistant/logs/`](../logs/) unless explicitly asked. When maintaining the template repository itself, keep `Template Status: UNINITIALIZED_TEMPLATE`.)*
 - **State sync boundary:** Do not alter [`projects/`](../../projects/) during a global state sync unless explicitly instructed.
 - **Keep `README.md` current:** Update [`README.md`](../../README.md) with a newest-first `Activity Log` (`YYYY-MM-DD`), a `New Chat / Resume` prompt, and a `Session Hand-Off` prompt.
 

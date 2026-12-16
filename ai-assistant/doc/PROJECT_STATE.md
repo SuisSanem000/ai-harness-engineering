@@ -13,7 +13,7 @@
 ## Template Initialization Flag
 
 - **Template Status:** `UNINITIALIZED_TEMPLATE`
-- **Rule:** When starting a new project from this template, clear [`ai-assistant/logs/`](../logs/) (keep `.gitkeep`), change `Template Status` to `INITIALIZED`, reset [`LATEST_CHECKPOINT.md`](LATEST_CHECKPOINT.md) and [`README.md`](../../README.md), and log `1.md` for the new project.
+- **Rule:** When starting a new project from this template (`UNINITIALIZED_TEMPLATE`), clear [`ai-assistant/logs/`](../logs/) (keep `.gitkeep`) **only once**, change `Template Status` to `INITIALIZED`, reset [`LATEST_CHECKPOINT.md`](LATEST_CHECKPOINT.md) and [`README.md`](../../README.md), and log `1.md` for the new project. Once `INITIALIZED`, **never** clear or delete [`ai-assistant/logs/`](../logs/).
 
 ---
 

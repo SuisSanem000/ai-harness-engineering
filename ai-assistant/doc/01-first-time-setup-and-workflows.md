@@ -12,7 +12,7 @@
 
 When starting a new project copied from this template, check `Template Status` in [`PROJECT_STATE.md`](PROJECT_STATE.md). If it is `UNINITIALIZED_TEMPLATE`:
 
-1. **Clear template logs:** Delete all `YYYY-MM-DD/` folders inside [`ai-assistant/logs/`](../logs/), keeping `.gitkeep`.
+1. **Clear template logs (once only):** Delete all `YYYY-MM-DD/` folders inside [`ai-assistant/logs/`](../logs/), keeping `.gitkeep`. Once `Template Status` is `INITIALIZED`, **never** clear or delete [`ai-assistant/logs/`](../logs/) again.
 2. **Initialize state:** Set `Template Status` to `INITIALIZED` and fill in the new project name and goal in [`PROJECT_STATE.md`](PROJECT_STATE.md).
 3. **Reset handoff docs:** Update [`LATEST_CHECKPOINT.md`](LATEST_CHECKPOINT.md) and clear old entries in the `Activity Log` of [`README.md`](../../README.md).
 4. **Create first log:** Save the initialization response in `ai-assistant/logs/YYYY-MM-DD/1.md`.
