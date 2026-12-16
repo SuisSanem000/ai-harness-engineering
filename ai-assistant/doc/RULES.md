@@ -56,4 +56,7 @@
 - **`resources/` is strictly read-only:** Never create, edit, move, rename, delete, `git add`, or `git commit` anything inside [`resources/`](../../resources/).
 - **Plan before acting:** Plan first and wait for `"go"` before writing implementation code or building deliverables. Make minimal edits, ask only non-technical questions, and never fabricate metrics or outputs.
 - **Clone and nested-repo hygiene:** Keep `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](../../.gitignore). Verify no nested `.git` directories exist inside [`projects/`](../../projects/).
-- **Local-only Git:** Initialize a local Git repo if missing, commit changes locally after each logical change with a short clear message, and NEVER run `git push` unless explicitly asked. Never print or commit secrets.
+- **Local-only Git (user pushes):**
+  - If no local Git repo exists, initialize one (`git init`) and keep [`.gitignore`](../../.gitignore) updated properly based on the project's stack, secrets, logs, caches, and build outputs.
+  - If a Git repo exists, always commit locally after each logical change with a clear, short message.
+  - **Never** run `git push`—only the user pushes (unless explicitly asked). Never print or commit secrets.
