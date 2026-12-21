@@ -7,4 +7,20 @@
 - **Workspace Boundaries:** [`ai-assistant/`](ai-assistant/) contains ONLY `doc/` and `logs/`. Store standalone reusable task prompts inside [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/). Do not create deprecated `.agents/`. Keep all project work inside `projects/`. Keep `resources/` strictly read-only (never create, edit, move, rename, delete, `git add`, or `git commit` anything inside it). Do not alter `projects/` during a global state sync unless asked.
 - **Documentation & Links:** Start every created or updated `.md` file (except `AGENTS.md`) with `## Table of Contents` using descriptive anchor links. Whenever asked to keep a task or prompt in mind, save it in [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/) and list it in [`README.md`](README.md) under `## Table of Contents` so any user can find it. Use clean relative clickable Markdown links only (never `file:///Users/...` or raw unlinked addresses). Write concisely, clearly, and accurately in short summaries, using bullet points whenever possible in plain-English files (such as logs).
 - **Daily Logging & Chat:** Save every full detailed response (changes, decisions, outputs, next steps) to `ai-assistant/logs/YYYY-MM-DD/<n>.md` (`1.md`, `2.md`, ...). Reply in chat ONLY with a single clickable link to that daily log file.
-- **Workflow & Git:** Plan first and wait for `"go"` before writing implementation code or deliverables. Explicit user instructions always override rules—if a request conflicts with a rule, ask before acting and proceed if approved. Keep `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](.gitignore), verify no nested `.git` directories exist in `projects/`, and leave AI edits inside `projects/**/github-clone/` UNCOMMITTED for `git diff` review. If no local Git repo exists, run `git init`; if one exists, commit changes locally right after making them with a clear short message. **Never** run `git push` unless explicitly asked, and never print or commit secrets.
+- **Workflow & Git:** Plan first and wait for `"go"` before writing implementation code or deliverables. Explicit user instructions always override rules—if a request conflicts with a rule, ask before acting and proceed if approved. Keep `projects/*` (with `!projects/.gitkeep`), `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](.gitignore), and leave AI edits inside `projects/**/github-clone/` UNCOMMITTED for `git diff` review. If no local Git repo exists, run `git init`; if one exists, commit changes locally right after making them with a clear short message. **Never** run `git push` unless explicitly asked, and never print or commit secrets.
+
+## Nested Git Repositories (`projects/`)
+
+- **Workspace layout:**
+  - [`AGENTS.md`](AGENTS.md) — Harness rules and instructions (read first).
+  - [`README.md`](README.md) — Workspace overview.
+  - [`ai-assistant/`](ai-assistant/) — Harness state, logs, memory, and workflow artifacts.
+  - [`projects/`](projects/) — Contains one or more standalone GitHub repositories, each with its own independent `.git/` history and remote.
+- **Strict repository separation:**
+  - Keep the harness repo and every repo inside `projects/<repo-name>/` completely separate.
+  - Never commit or push `projects/<repo-name>/` source files to the harness repo.
+  - Never place harness files (`AGENTS.md`, `ai-assistant/` logs, notes, or state) inside `projects/<repo-name>/`.
+- **Git command discipline:**
+  - Run all project-related Git operations (`status`, branches, commits, pulls, pushes, PRs) **only** from inside `projects/<repo-name>/`.
+  - Before any state-changing Git command (commit, branch, push, reset, rebase), verify the target repo with `pwd` and `git remote -v`.
+- **Startup order:** Read [`AGENTS.md`](AGENTS.md) and relevant files in [`ai-assistant/`](ai-assistant/) first, then inspect the target repository inside [`projects/`](projects/).

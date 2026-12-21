@@ -1,4 +1,6 @@
 # Cloned external/teammate repositories
+projects/*
+!projects/.gitkeep
 **/github-clone/
 projects/**/github-clone/
 resources/**/github-clone/

@@ -57,7 +57,7 @@
 - **`resources/` is strictly read-only:** Never create, edit, move, rename, delete, `git add`, or `git commit` anything inside `resources/`.
 - **Plan before acting:** Plan first and wait for `"go"` before writing implementation code or building deliverables. Make minimal edits, ask only non-technical questions, and never fabricate metrics or outputs.
 - **User overrides & conflicts:** Explicit user instructions always override workspace rules. If a request conflicts with an existing rule or boundary, ask the user to confirm before acting; once approved, proceed.
-- **Clone and nested-repo hygiene:** Exclude `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](../../.gitignore). Verify no nested `.git` directories exist inside `projects/`, and **leave AI edits inside `projects/**/github-clone/` UNCOMMITTED for `git diff` review**.
+- **Clone and nested-repo hygiene:** Exclude `projects/*` (with `!projects/.gitkeep`), `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](../../.gitignore). Keep standalone nested Git repos inside `projects/<repo-name>/` completely separate from the harness repo, and **leave AI edits inside `projects/**/github-clone/` UNCOMMITTED for `git diff` review**.
 - **Local-only Git (user pushes):**
   - If no local Git repo exists, initialize one (`git init`) and keep [`.gitignore`](../../.gitignore) updated properly based on the project's stack, secrets, logs, caches, and build outputs.
   - If a Git repo exists, always commit your changes locally right after making them with a proper, clear, short commit message.

@@ -71,17 +71,22 @@ Copy this entire folder to bootstrap any new project with a standardized Google 
 │   │   └── temp-prompts/               # Standalone reusable task prompts
 │   │       └── add-rule-task.md        # Reusable Add Rule Task prompt
 │   └── logs/YYYY-MM-DD/<n>.md          # Sequential daily logs (1.md, 2.md, ...)
-├── projects/                           # Isolated per-project workspaces (added per project)
+├── projects/                           # Standalone nested GitHub repos (gitignored except .gitkeep)
+│   └── .gitkeep                        # Keeps empty projects/ directory tracked in template
 ├── resources/                          # Strictly read-only user inputs (added per project)
 ├── README.md                           # Human entry point & prompts
 └── .gitignore                          # OS, secrets, caches, & github-clone ignores
 ```
+
+> **Note:** External GitHub repositories are cloned directly into `projects/` and are gitignored by the harness repo (only `projects/.gitkeep` is tracked).
 
 Quick links: [`AGENTS.md`](AGENTS.md) | [`RULES.md`](ai-assistant/doc/RULES.md) | [`PROJECT_STATE.md`](ai-assistant/doc/PROJECT_STATE.md) | [`LATEST_CHECKPOINT.md`](ai-assistant/doc/LATEST_CHECKPOINT.md) | [`ENVIRONMENT.md`](ai-assistant/doc/ENVIRONMENT.md) | [`temp-prompts/`](ai-assistant/doc/temp-prompts/) | [`ai-assistant/logs/`](ai-assistant/logs/) | [`.gitignore`](.gitignore)
 
 ---
 
 ## Activity Log
+
+- **2026-12-21:** Added `projects/.gitkeep`, updated `.gitignore` to ignore `projects/*` except `.gitkeep`, added `Nested Git Repositories (projects/)` section to `AGENTS.md` (and updated `RULES.md`), and noted nested repos in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/9.md).
 
 - **2026-12-21:** Moved `temp-prompts/` into [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/), restored `ai-assistant/` to `doc/` and `logs/` only, and added rule to list all saved tasks in `README.md` with a TOC. See [daily log](ai-assistant/logs/2026-12-21/6.md).
 - **2026-12-21:** Added [`ai-assistant/doc/temp-prompts/add-rule-task.md`](ai-assistant/doc/temp-prompts/add-rule-task.md) and documented how to use rules and tasks in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/5.md).
