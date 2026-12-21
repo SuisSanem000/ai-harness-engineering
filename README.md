@@ -2,11 +2,56 @@
 
 ## Table of Contents
 
+- [How to Use Rules and Tasks](#how-to-use-rules-and-tasks)
+- [Chat Pick-Up & Hand-Off Prompts](#chat-pick-up--hand-off-prompts)
 - [Workspace Layout](#workspace-layout)
-- [First-Time Setup](#first-time-setup)
-- [New Chat / Resume](#new-chat--resume)
-- [Session Hand-Off](#session-hand-off)
 - [Activity Log](#activity-log)
+
+---
+
+## How to Use Rules and Tasks
+
+- **Always-On Rules:** [`AGENTS.md`](AGENTS.md) inlines [`ai-assistant/doc/RULES.md`](ai-assistant/doc/RULES.md) automatically in every Antigravity chat.
+- **First-Time Setup:** Run when bootstrapping a new project from this template (`UNINITIALIZED_TEMPLATE` → `INITIALIZED`).
+- **New Chat / Resume:** Run at the start of a new chat to load state, checkpoint, and only the latest daily log.
+- **Session Hand-Off:** Run before switching chats to sync state, log the session, and commit locally.
+- **Add Rule Task ([`add-rule-task.md`](ai-assistant/doc/temp-prompts/add-rule-task.md)):** Use to add a new rule to [`AGENTS.md`](AGENTS.md) and [`RULES.md`](ai-assistant/doc/RULES.md), sync docs, log, and commit locally. Store each standalone prompt in its own file inside [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/).
+
+---
+
+## Chat Pick-Up & Hand-Off Prompts
+
+### First-Time Setup
+
+After copying this template to a new project folder, paste this prompt to initialize it and clear template logs:
+
+```text
+Read AGENTS.md, README.md, ai-assistant/doc/PROJECT_STATE.md, and ai-assistant/doc/LATEST_CHECKPOINT.md. This is a new project copied from the template: initialize it, clear ai-assistant/logs/ (keep .gitkeep), set Template Status to INITIALIZED, and ask for my project goal.
+```
+
+### New Chat / Resume
+
+Start a fresh chat anytime with this prompt:
+
+```text
+Read README.md, ai-assistant/doc/PROJECT_STATE.md, ai-assistant/doc/LATEST_CHECKPOINT.md, and only the single most recent .md file in the latest ai-assistant/logs/YYYY-MM-DD/ folder, then continue with the next step.
+```
+
+### Session Hand-Off
+
+Before switching chats mid-task, paste this prompt:
+
+```text
+Wrap up this session: update ai-assistant/doc/PROJECT_STATE.md, ai-assistant/doc/LATEST_CHECKPOINT.md, and README.md Activity Log, save the full summary to today's ai-assistant/logs/YYYY-MM-DD/<n>.md, commit locally without pushing, and reply only with the log link.
+```
+
+### Add Rule Task
+
+Standalone prompt file: [`ai-assistant/doc/temp-prompts/add-rule-task.md`](ai-assistant/doc/temp-prompts/add-rule-task.md) (copy into any project using this template).
+
+```text
+Go do add rule task: read AGENTS.md and ai-assistant/doc/RULES.md, add this rule to both with zero rule loss, update README.md, ai-assistant/doc/PROJECT_STATE.md, and ai-assistant/doc/LATEST_CHECKPOINT.md if needed, save a concise bullet-point summary to today's next ai-assistant/logs/YYYY-MM-DD/<n>.md, commit locally with a concise accurate message without pushing, and reply only with the log link. Rule: <describe rule here>
+```
 
 ---
 
@@ -16,57 +61,32 @@ Copy this entire folder to bootstrap any new project with a standardized Google 
 
 ```text
 .
-├── AGENTS.md                           # Core directives summary (@ai-assistant/doc/RULES.md)
-├── .agents/rules/workspace-rules.md    # Always-on Antigravity rule
+├── AGENTS.md                           # Always-on rule (@[Workspace Rules](ai-assistant/doc/RULES.md))
 ├── ai-assistant/
 │   ├── doc/
 │   │   ├── RULES.md                    # Canonical workspace rules
 │   │   ├── PROJECT_STATE.md            # Living state & UNINITIALIZED_TEMPLATE flag
 │   │   ├── LATEST_CHECKPOINT.md        # Fast resume checkpoint
 │   │   ├── ENVIRONMENT.md              # Tooling & verification commands
-│   │   └── 01-first-time-setup-and-workflows.md
+│   │   └── temp-prompts/               # Standalone reusable task prompts
+│   │       └── add-rule-task.md        # Reusable Add Rule Task prompt
 │   └── logs/YYYY-MM-DD/<n>.md          # Sequential daily logs (1.md, 2.md, ...)
-├── projects/                           # Isolated per-project workspaces
-├── resources/                          # Strictly read-only user inputs
+├── projects/                           # Isolated per-project workspaces (added per project)
+├── resources/                          # Strictly read-only user inputs (added per project)
 ├── README.md                           # Human entry point & prompts
 └── .gitignore                          # OS, secrets, caches, & github-clone ignores
 ```
 
-Quick links: [`AGENTS.md`](AGENTS.md) | [`workspace-rules.md`](.agents/rules/workspace-rules.md) | [`RULES.md`](ai-assistant/doc/RULES.md) | [`PROJECT_STATE.md`](ai-assistant/doc/PROJECT_STATE.md) | [`LATEST_CHECKPOINT.md`](ai-assistant/doc/LATEST_CHECKPOINT.md) | [`ENVIRONMENT.md`](ai-assistant/doc/ENVIRONMENT.md) | [`01-first-time-setup-and-workflows.md`](ai-assistant/doc/01-first-time-setup-and-workflows.md) | [`projects/`](projects/) | [`resources/`](resources/)
-
----
-
-## First-Time Setup
-
-After copying this template to a new project folder, paste this prompt to initialize it and clear template logs:
-
-```text
-Read AGENTS.md, README.md, ai-assistant/doc/PROJECT_STATE.md, and ai-assistant/doc/LATEST_CHECKPOINT.md. This is a new project copied from the template: initialize it, clear ai-assistant/logs/, set Template Status to INITIALIZED, and ask for my project goal.
-```
-
----
-
-## New Chat / Resume
-
-Start a fresh chat anytime with this prompt:
-
-```text
-Read README.md, ai-assistant/doc/PROJECT_STATE.md, ai-assistant/doc/LATEST_CHECKPOINT.md, and only the single most recent log in the latest ai-assistant/logs/YYYY-MM-DD/ folder, then continue with the next step.
-```
-
----
-
-## Session Hand-Off
-
-Before switching chats mid-task, paste this prompt:
-
-```text
-Wrap up this session: update ai-assistant/doc/PROJECT_STATE.md, ai-assistant/doc/LATEST_CHECKPOINT.md, and README.md Activity Log, save the full summary to today's ai-assistant/logs/YYYY-MM-DD/<n>.md, commit locally without pushing, and reply only with the log link.
-```
+Quick links: [`AGENTS.md`](AGENTS.md) | [`RULES.md`](ai-assistant/doc/RULES.md) | [`PROJECT_STATE.md`](ai-assistant/doc/PROJECT_STATE.md) | [`LATEST_CHECKPOINT.md`](ai-assistant/doc/LATEST_CHECKPOINT.md) | [`ENVIRONMENT.md`](ai-assistant/doc/ENVIRONMENT.md) | [`temp-prompts/`](ai-assistant/doc/temp-prompts/) | [`ai-assistant/logs/`](ai-assistant/logs/) | [`.gitignore`](.gitignore)
 
 ---
 
 ## Activity Log
 
-- **2026-12-16:** Standardized whole repository as a copyable Antigravity AI agent harness template, removed nested template folder, migrated logs, and added `UNINITIALIZED_TEMPLATE` first-time initialization flag. See [daily log](ai-assistant/logs/2026-12-16/1.md).
-- **2026-12-09:** Built and refined earlier template structure (adoption prompt, local-only Git, session handoff). See [migrated logs](ai-assistant/logs/2026-12-09/4.md).
+- **2026-12-21:** Moved `temp-prompts/` into [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/), restored `ai-assistant/` to `doc/` and `logs/` only, and added rule to list all saved tasks in `README.md` with a TOC. See [daily log](ai-assistant/logs/2026-12-21/6.md).
+- **2026-12-21:** Added [`ai-assistant/doc/temp-prompts/add-rule-task.md`](ai-assistant/doc/temp-prompts/add-rule-task.md) and documented how to use rules and tasks in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/5.md).
+- **2026-12-21:** Added concise bullet-point writing rule to `AGENTS.md` and `RULES.md`, and added the `Add Rule Task` prompt to `README.md`. See [daily log](ai-assistant/logs/2026-12-21/4.md).
+- **2026-12-21:** Aligned workspace with native Google Antigravity IDE conventions: updated `AGENTS.md` to inline `@[Workspace Rules](ai-assistant/doc/RULES.md)`, removed stale `.agents/` references, reconciled `RULES.md` defaults, created `.gitignore` and `ai-assistant/logs/`, reorganized `README.md` with `Chat Pick-Up & Hand-Off Prompts`, fixed all relative links, and initialized local Git. See [daily log](ai-assistant/logs/2026-12-21/1.md).
+- **2026-12-19:** Reinforced one-time log-clearing guard, local-only Git rules, and User Overrides & Conflicts rule; saved session hand-off.
+- **2026-12-16:** Standardized whole repository as a copyable Antigravity AI agent harness template, removed nested template folder, migrated logs, and added `UNINITIALIZED_TEMPLATE` first-time initialization flag.
+- **2026-12-09:** Built and refined earlier template structure (adoption prompt, local-only Git, session handoff).

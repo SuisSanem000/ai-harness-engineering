@@ -22,26 +22,32 @@
 - **Project Name:** AI Agent Harness Template
 - **Status:** Template Ready
 - **Git Mode:** `local-only` (commit locally after changes; push only when explicitly asked)
-- **Last Updated:** `2026-12-16`
+- **Last Updated:** `2026-12-21`
 
 ---
 
 ## Completed Recently
 
-- Upgraded repository root to the standardized Antigravity AI agent harness layout ([`AGENTS.md`](../../AGENTS.md), [`.agents/rules/workspace-rules.md`](../../.agents/rules/workspace-rules.md), [`ai-assistant/`](../), [`projects/`](../../projects/), [`resources/`](../../resources/), [`README.md`](../../README.md), [`.gitignore`](../../.gitignore)).
-- Removed the nested `ai-harness-engineering-template-project/`, `_agent/`, and `work/` folders so the entire repository is directly copyable.
-- Migrated prior logs into [`ai-assistant/logs/2026-12-09/`](../logs/2026-12-09/4.md) and added the `UNINITIALIZED_TEMPLATE` first-time initialization protocol.
+- Moved `temp-prompts/` into [`ai-assistant/doc/temp-prompts/`](temp-prompts/), restored `ai-assistant/` to `doc/` and `logs/` only, and added rule to list saved tasks in [`README.md`](../../README.md) with a TOC.
+- Added [`ai-assistant/doc/temp-prompts/add-rule-task.md`](temp-prompts/add-rule-task.md) for standalone reuse across projects and added a `How to Use Rules and Tasks` guide to [`README.md`](../../README.md).
+- Added the concise, short-summary, bullet-point writing rule to [`AGENTS.md`](../../AGENTS.md) and [`RULES.md`](RULES.md), and added the reusable `Add Rule Task` prompt to [`README.md`](../../README.md).
+- Aligned workspace for 100% native Google Antigravity IDE compatibility: updated [`AGENTS.md`](../../AGENTS.md) to inline `@[Workspace Rules](ai-assistant/doc/RULES.md)`, removed all stale `.agents/` references, reconciled [`RULES.md`](RULES.md) defaults, created [`.gitignore`](../../.gitignore) and [`ai-assistant/logs/`](../logs/), updated [`README.md`](../../README.md) with `Chat Pick-Up & Hand-Off Prompts`, fixed all relative links, and initialized local Git.
+- Reinforced the one-time log-clearing guard (`UNINITIALIZED_TEMPLATE` → `INITIALIZED`, then never clear logs), clarified local-only Git (`git init` + `.gitignore` + always commit, user pushes), and added the User Overrides & Conflicts rule.
+- Upgraded repository root to the standardized Antigravity AI agent harness layout ([`AGENTS.md`](../../AGENTS.md), [`ai-assistant/`](../), [`README.md`](../../README.md), and [`.gitignore`](../../.gitignore)).
+- Removed earlier nested template folders and added the `UNINITIALIZED_TEMPLATE` first-time initialization protocol.
 
 ---
 
 ## Active Decisions and Constraints
 
 - Keep `Template Status` as `UNINITIALIZED_TEMPLATE` while maintaining this template repository.
-- Keep [`resources/`](../../resources/) strictly read-only and excluded from `git add` and `git commit`.
-- Keep [`ai-assistant/`](../) limited to `doc/` and `logs/` with zero loose `.md` files in its root.
+- Keep `resources/` strictly read-only and excluded from `git add` and `git commit`.
+- Do not create deprecated `.agents/` folders; keep always-on rules in [`AGENTS.md`](../../AGENTS.md) and [`RULES.md`](RULES.md).
+- Keep [`ai-assistant/`](../) limited to `doc/` and `logs/` with zero loose `.md` files in its root; store reusable task prompts in [`ai-assistant/doc/temp-prompts/`](temp-prompts/).
+- Leave AI edits inside `projects/**/github-clone/` uncommitted for `git diff` review.
 
 ---
 
 ## Next Immediate Step
 
-- Copy this repository to start a new project and run the First-Time Setup prompt in [`README.md`](../../README.md), or request further template refinements.
+- Copy this repository to start a new project and run the **First-Time Setup** prompt in [`README.md`](../../README.md), or request further template refinements.

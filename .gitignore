@@ -1,43 +1,27 @@
-# OS & Finder
-.DS_Store
-.AppleDouble
-.LSOverride
-Thumbs.db
-Desktop.ini
-
-# Editors & IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Environment & Secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Logs & Temporary Files
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-tmp/
-temp/
-
-# Dependencies, Caches & Build Outputs
-node_modules/
-dist/
-build/
-coverage/
-.venv/
-__pycache__/
-*.pyc
-.cache/
-
-# Cloned External Repositories
+# Cloned external/teammate repositories
 **/github-clone/
 projects/**/github-clone/
 resources/**/github-clone/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Caches, virtual environments, and build outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.log

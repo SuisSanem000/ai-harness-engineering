@@ -10,18 +10,18 @@
 
 ## Checkpoint Summary
 
-- **Date:** `2026-12-16`
+- **Date:** `2026-12-21`
 - **Template Status:** `UNINITIALIZED_TEMPLATE`
-- **State:** Repository standardized as a copyable, topic-agnostic Google Antigravity AI agent harness template.
-- **Git:** Local-only commits on `main`; nothing pushed.
+- **State:** Repository aligned for native Google Antigravity IDE compatibility with `@[Workspace Rules](ai-assistant/doc/RULES.md)` in `AGENTS.md`, concise bullet-point writing rule, standalone [`add-rule-task.md`](temp-prompts/add-rule-task.md) prompt in `ai-assistant/doc/temp-prompts/`, `How to Use Rules and Tasks` guide in `README.md`, zero `.agents/` references, standardized `ai-assistant/{doc,logs}` layout, updated `.gitignore`, fixed relative links, and local-only Git.
+- **Git:** Local-only commit on `main`; nothing pushed.
 
 ---
 
 ## Key Files
 
-- Root entry points: [`AGENTS.md`](../../AGENTS.md), [`README.md`](../../README.md), [`.agents/rules/workspace-rules.md`](../../.agents/rules/workspace-rules.md)
-- Harness docs: [`RULES.md`](RULES.md), [`PROJECT_STATE.md`](PROJECT_STATE.md), [`ENVIRONMENT.md`](ENVIRONMENT.md), [`01-first-time-setup-and-workflows.md`](01-first-time-setup-and-workflows.md)
-- Latest log: [`2026-12-16/1.md`](../logs/2026-12-16/1.md)
+- Root entry points: [`AGENTS.md`](../../AGENTS.md), [`README.md`](../../README.md), [`.gitignore`](../../.gitignore)
+- Harness docs: [`RULES.md`](RULES.md), [`PROJECT_STATE.md`](PROJECT_STATE.md), [`ENVIRONMENT.md`](ENVIRONMENT.md)
+- Latest log: [`2026-12-21/6.md`](../logs/2026-12-21/6.md)
 
 ---
 
