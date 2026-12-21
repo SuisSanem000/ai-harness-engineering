@@ -16,6 +16,7 @@
 - **New Chat / Resume:** Run at the start of a new chat to load state, checkpoint, and only the latest daily log.
 - **Session Hand-Off:** Run before switching chats to sync state, log the session, and commit locally.
 - **Add Rule Task ([`add-rule-task.md`](ai-assistant/doc/temp-prompts/add-rule-task.md)):** Use to add a new rule to [`AGENTS.md`](AGENTS.md) and [`RULES.md`](ai-assistant/doc/RULES.md), sync docs, log, and commit locally. Store each standalone prompt in its own file inside [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/).
+- **Multi-Root Workspace Task ([`multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md)):** Use to create a root `<folder-name>.code-workspace` file for nested standalone Git repos inside `projects/` or register a newly cloned nested repo in an existing `.code-workspace`.
 
 ---
 
@@ -53,6 +54,22 @@ Standalone prompt file: [`ai-assistant/doc/temp-prompts/add-rule-task.md`](ai-as
 Go do add rule task: read AGENTS.md and ai-assistant/doc/RULES.md, add this rule to both with zero rule loss, update README.md, ai-assistant/doc/PROJECT_STATE.md, and ai-assistant/doc/LATEST_CHECKPOINT.md if needed, save a concise bullet-point summary to today's next ai-assistant/logs/YYYY-MM-DD/<n>.md, commit locally with a concise accurate message without pushing, and reply only with the log link. Rule: <describe rule here>
 ```
 
+### Multi-Root Workspace Prompts (Nested Repos in `projects/`)
+
+Standalone prompt file: [`ai-assistant/doc/temp-prompts/multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md).
+
+#### Prompt 1 — One-Time Setup for a Harness Project
+
+```text
+Set up a multi-root .code-workspace file in the root of this harness repository named <folder-name>.code-workspace using relative paths only. Include the harness root (".") named "harness" and every nested standalone Git repository found inside projects/ (skip folders without .git/). Ensure root .gitignore ignores nested repos inside projects/ (projects/*/) while keeping projects/.gitkeep tracked. Validate the JSON, commit the harness changes locally without pushing, and reply only with the daily log link explaining that I just need to open the .code-workspace file once via File -> Open Workspace from File...
+```
+
+#### Prompt 2 — Add a New Nested Repo to an Existing Harness
+
+```text
+Add the new nested repository projects/<repo-name>/ to the existing *.code-workspace file at the root of this harness (using a relative path and matching the existing naming style). Verify that projects/<repo-name>/ is ignored by the root .gitignore (via projects/*/ or an explicit entry) without modifying anything inside projects/<repo-name>/. Validate the .code-workspace JSON, update the harness docs if needed, commit the harness changes locally without pushing, and reply only with the daily log link.
+```
+
 ---
 
 ## Workspace Layout
@@ -69,7 +86,8 @@ Copy this entire folder to bootstrap any new project with a standardized Google 
 │   │   ├── LATEST_CHECKPOINT.md        # Fast resume checkpoint
 │   │   ├── ENVIRONMENT.md              # Tooling & verification commands
 │   │   └── temp-prompts/               # Standalone reusable task prompts
-│   │       └── add-rule-task.md        # Reusable Add Rule Task prompt
+│   │       ├── add-rule-task.md        # Reusable Add Rule Task prompt
+│   │       └── multi-root-workspace-task.md # Multi-root .code-workspace prompts
 │   └── logs/YYYY-MM-DD/<n>.md          # Sequential daily logs (1.md, 2.md, ...)
 ├── projects/                           # Standalone nested GitHub repos (gitignored except .gitkeep)
 │   └── .gitkeep                        # Keeps empty projects/ directory tracked in template
@@ -86,6 +104,7 @@ Quick links: [`AGENTS.md`](AGENTS.md) | [`RULES.md`](ai-assistant/doc/RULES.md) 
 
 ## Activity Log
 
+- **2026-12-21:** Added multi-root `.code-workspace` rule to `AGENTS.md` and `RULES.md`, saved [`multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md), and listed both prompts in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/11.md).
 - **2026-12-21:** Added `projects/.gitkeep`, updated `.gitignore` to ignore `projects/*` except `.gitkeep`, added `Nested Git Repositories (projects/)` section to `AGENTS.md` (and updated `RULES.md`), and noted nested repos in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/9.md).
 
 - **2026-12-21:** Moved `temp-prompts/` into [`ai-assistant/doc/temp-prompts/`](ai-assistant/doc/temp-prompts/), restored `ai-assistant/` to `doc/` and `logs/` only, and added rule to list all saved tasks in `README.md` with a TOC. See [daily log](ai-assistant/logs/2026-12-21/6.md).

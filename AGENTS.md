@@ -24,3 +24,8 @@
   - Run all project-related Git operations (`status`, branches, commits, pulls, pushes, PRs) **only** from inside `projects/<repo-name>/`.
   - Before any state-changing Git command (commit, branch, push, reset, rebase), verify the target repo with `pwd` and `git remote -v`.
 - **Startup order:** Read [`AGENTS.md`](AGENTS.md) and relevant files in [`ai-assistant/`](ai-assistant/) first, then inspect the target repository inside [`projects/`](projects/).
+- **Multi-root workspace file (`.code-workspace`):**
+  - When working with nested standalone Git repos inside `projects/`, maintain a root `<folder-name>.code-workspace` file using relative paths only.
+  - Include the harness root (`"."`) named `"harness"` and every nested standalone Git repo inside `projects/` (skip folders without `.git/`).
+  - Validate the `.code-workspace` JSON after creation or updates, keep nested repos ignored in root [`.gitignore`](.gitignore) (keeping `projects/.gitkeep` tracked), and do not modify files inside `projects/<repo-name>/`.
+  - Reusable prompts: [`multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md).
