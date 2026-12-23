@@ -104,6 +104,7 @@ Quick links: [`AGENTS.md`](AGENTS.md) | [`RULES.md`](ai-assistant/doc/RULES.md) 
 
 ## Activity Log
 
+- **2026-12-23:** Added the clear language and skimmable bullet style rule for all `.md` files to `AGENTS.md` and `RULES.md`. See [daily log](ai-assistant/logs/2026-12-23/1.md).
 - **2026-12-21:** Added multi-root `.code-workspace` rule to `AGENTS.md` and `RULES.md`, saved [`multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md), and listed both prompts in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/11.md).
 - **2026-12-21:** Added `projects/.gitkeep`, updated `.gitignore` to ignore `projects/*` except `.gitkeep`, added `Nested Git Repositories (projects/)` section to `AGENTS.md` (and updated `RULES.md`), and noted nested repos in `README.md`. See [daily log](ai-assistant/logs/2026-12-21/9.md).
 

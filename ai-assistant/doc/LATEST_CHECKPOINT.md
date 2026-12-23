@@ -10,7 +10,7 @@
 
 ## Checkpoint Summary
 
-- **Date:** `2026-12-21`
+- **Date:** `2026-12-23`
 - **Template Status:** `UNINITIALIZED_TEMPLATE`
 - **State:** Repository aligned for native Google Antigravity IDE compatibility with `@[Workspace Rules](ai-assistant/doc/RULES.md)` in `AGENTS.md`, concise bullet-point writing rule, standalone [`add-rule-task.md`](temp-prompts/add-rule-task.md) prompt in `ai-assistant/doc/temp-prompts/`, `How to Use Rules and Tasks` guide in `README.md`, zero `.agents/` references, standardized `ai-assistant/{doc,logs}` layout, updated `.gitignore`, fixed relative links, and local-only Git.
 - **Git:** Local-only commit on `main`; nothing pushed.
@@ -21,7 +21,7 @@
 
 - Root entry points: [`AGENTS.md`](../../AGENTS.md), [`README.md`](../../README.md), [`.gitignore`](../../.gitignore)
 - Harness docs: [`RULES.md`](RULES.md), [`PROJECT_STATE.md`](PROJECT_STATE.md), [`ENVIRONMENT.md`](ENVIRONMENT.md)
-- Latest log: [`2026-12-21/6.md`](../logs/2026-12-21/6.md)
+- Latest log: [`2026-12-23/1.md`](../logs/2026-12-23/1.md)
 
 ---
 

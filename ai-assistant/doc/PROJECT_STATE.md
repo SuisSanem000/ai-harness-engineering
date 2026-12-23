@@ -22,11 +22,14 @@
 - **Project Name:** AI Agent Harness Template
 - **Status:** Template Ready
 - **Git Mode:** `local-only` (commit locally after changes; push only when explicitly asked)
-- **Last Updated:** `2026-12-21`
+- **Last Updated:** `2026-12-23`
 
 ---
 
 ## Completed Recently
+
+- Added the clear language and skimmable bullet style rule for all `.md` files to [`AGENTS.md`](../../AGENTS.md) and [`RULES.md`](RULES.md).
+- Added nested Git repository support (`projects/.gitkeep`, `.gitignore` rules, `AGENTS.md`/`RULES.md` guidance) and multi-root `.code-workspace` prompts in [`multi-root-workspace-task.md`](temp-prompts/multi-root-workspace-task.md).
 
 - Moved `temp-prompts/` into [`ai-assistant/doc/temp-prompts/`](temp-prompts/), restored `ai-assistant/` to `doc/` and `logs/` only, and added rule to list saved tasks in [`README.md`](../../README.md) with a TOC.
 - Added [`ai-assistant/doc/temp-prompts/add-rule-task.md`](temp-prompts/add-rule-task.md) for standalone reuse across projects and added a `How to Use Rules and Tasks` guide to [`README.md`](../../README.md).

@@ -41,6 +41,10 @@
 - **Table of Contents:** Start every created or updated `.md` file (except [`AGENTS.md`](../../AGENTS.md)) with `## Table of Contents` using working, descriptive anchor links.
 - **Relative links only inside `.md` files:** Format every link inside `.md` files as a clean relative clickable Markdown link. Never use `file:///Users/...` absolute paths or raw unlinked addresses inside `.md` files.
 - **Plain, concise, bullet-point English:** Write concisely, clearly, and accurately using short, summarized sentences. Use bullet points whenever possible in any file with plain English (especially daily log files).
+- **Clear language & skimmable bullet style (all `.md` files):**
+  - Write every `.md` file in clear, simple, easy-to-understand English—avoid hard words unless truly necessary.
+  - When a difficult word is necessary, add a simple synonym in parentheses right after it, but do not overdo it (at most 1–3 difficult words per `.md` file).
+  - Format every `.md` file concisely using categorized bullet lists (not wordy paragraphs) so the user can skim quickly and decide next steps.
 - **File naming:** Use `lowercase-with-dashes` (`kebab-case`) for new folders and files, and `01-...md`, `02-...md` ordering inside `doc/` folders. Keep required uppercase entry points (`README.md`, `AGENTS.md`, `RULES.md`, `PROJECT_STATE.md`, `LATEST_CHECKPOINT.md`, `ENVIRONMENT.md`).
 
 ---
