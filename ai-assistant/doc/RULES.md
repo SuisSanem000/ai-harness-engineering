@@ -63,6 +63,30 @@
 - **User overrides & conflicts:** Explicit user instructions always override workspace rules. If a request conflicts with an existing rule or boundary, ask the user to confirm before acting; once approved, proceed.
 - **Clone and nested-repo hygiene:** Exclude `projects/*` (with `!projects/.gitkeep`), `**/github-clone/`, `projects/**/github-clone/`, and `resources/**/github-clone/` in [`.gitignore`](../../.gitignore). Keep standalone nested Git repos inside `projects/<repo-name>/` completely separate from the harness repo, and **leave AI edits inside `projects/**/github-clone/` UNCOMMITTED for `git diff` review**.
 - **Multi-root workspace file (`.code-workspace`):** For multi-nested repos inside `projects/`, maintain a root `<folder-name>.code-workspace` file with relative paths only (harness root `"."` named `"harness"`, plus every nested folder containing `.git/`). Validate JSON after edits, verify root [`.gitignore`](../../.gitignore) ignores nested repos while keeping `projects/.gitkeep` tracked, and never alter files inside `projects/<repo-name>/` during workspace registration. See [`multi-root-workspace-task.md`](temp-prompts/multi-root-workspace-task.md).
+- **Multi-root workspace sync for nested Git repos in `resources/` (automatic):**
+  - Maintain a single `<project-name>.code-workspace` file at the repository root using this exact structure so every Git repository inside `resources/` appears as a sibling root folder in the Explorer AND gets its own separate Git / Source Control panel (commits, diffs, branches, status):
+    ```json
+    {
+      "folders": [
+        {
+          "name": "<parent-repo-name>",
+          "path": "."
+        }
+      ],
+      "settings": {
+        "git.autoRepositoryDetection": true,
+        "git.detectSubmodules": true,
+        "git.detectWorktrees": true,
+        "git.openRepositoryInParentFolders": "always",
+        "git.repositoryScanMaxDepth": 5,
+        "git.ignoredRepositories": [],
+        "git.scanRepositories": [],
+        "scm.alwaysShowRepositories": true,
+        "scm.repositories.visible": 10
+      }
+    }
+    ```
+  - Keep `resources/` strictly read-only—never create, edit, move, rename, delete, `git add`, or `git commit` anything inside it.
 - **Local-only Git (user pushes):**
   - If no local Git repo exists, initialize one (`git init`) and keep [`.gitignore`](../../.gitignore) updated properly based on the project's stack, secrets, logs, caches, and build outputs.
   - If a Git repo exists, always commit your changes locally right after making them with a proper, clear, short commit message.

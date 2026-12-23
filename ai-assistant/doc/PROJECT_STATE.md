@@ -28,6 +28,7 @@
 
 ## Completed Recently
 
+- Added the automatic multi-root `.code-workspace` sync rule for nested Git repos in `resources/` to [`AGENTS.md`](../../AGENTS.md) and [`RULES.md`](RULES.md).
 - Added the clear language and skimmable bullet style rule for all `.md` files to [`AGENTS.md`](../../AGENTS.md) and [`RULES.md`](RULES.md).
 - Added nested Git repository support (`projects/.gitkeep`, `.gitignore` rules, `AGENTS.md`/`RULES.md` guidance) and multi-root `.code-workspace` prompts in [`multi-root-workspace-task.md`](temp-prompts/multi-root-workspace-task.md).
 

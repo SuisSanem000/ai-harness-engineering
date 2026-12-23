@@ -33,3 +33,6 @@
   - Include the harness root (`"."`) named `"harness"` and every nested standalone Git repo inside `projects/` (skip folders without `.git/`).
   - Validate the `.code-workspace` JSON after creation or updates, keep nested repos ignored in root [`.gitignore`](.gitignore) (keeping `projects/.gitkeep` tracked), and do not modify files inside `projects/<repo-name>/`.
   - Reusable prompts: [`multi-root-workspace-task.md`](ai-assistant/doc/temp-prompts/multi-root-workspace-task.md).
+- **Multi-root workspace sync for nested Git repos in `resources/` (automatic):**
+  - Maintain a single `<project-name>.code-workspace` file at the repo root with `"folders": [{ "name": "<parent-repo-name>", "path": "." }]` plus each nested Git repo in `resources/` as a sibling root folder, and Git/SCM settings (`git.autoRepositoryDetection`, `git.detectSubmodules`, `git.detectWorktrees`, `git.openRepositoryInParentFolders: "always"`, `git.repositoryScanMaxDepth: 5`, `git.ignoredRepositories: []`, `git.scanRepositories: []`, `scm.alwaysShowRepositories: true`, `scm.repositories.visible: 10`).
+  - Keep `resources/` strictly read-only (never edit inside it). Full exact JSON template: [`RULES.md`](ai-assistant/doc/RULES.md).
